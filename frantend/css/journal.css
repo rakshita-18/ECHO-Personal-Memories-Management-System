@@ -1,0 +1,1501 @@
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+
+    background: #f3f5f2;
+
+    color: #293129;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* ==========================================
+   APP
+========================================== */
+
+.app {
+    min-height: 100vh;
+
+    display: flex;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+
+    width: 250px;
+
+    height: 100vh;
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    padding: 30px 18px;
+
+    background: #171b18;
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    z-index: 100;
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+
+    /* Smooth scrolling */
+    scroll-behavior: smooth;
+}
+
+.logo {
+
+    padding: 0 14px;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #b6c7b3;
+}
+
+
+/* PROFILE */
+
+.profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px;
+
+    margin-bottom: 25px;
+
+    background: rgba(255,255,255,0.06);
+
+    border-radius: 12px;
+}
+
+.profile-image {
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: #cbd7c8;
+
+    color: #263027;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 700;
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+.profile-info h4 {
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.profile-info span {
+
+    display: block;
+
+    font-size: 10px;
+
+    color: rgba(255,255,255,0.45);
+
+    margin-top: 3px;
+}
+
+
+/* NAVIGATION */
+
+.navigation {
+    flex: 1;
+}
+
+.nav-title {
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: rgba(255,255,255,0.35);
+
+    padding: 0 13px;
+
+    margin-bottom: 10px;
+}
+
+.second-title {
+    margin-top: 27px;
+}
+
+.nav-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 11px 13px;
+
+    margin-bottom: 4px;
+
+    border-radius: 9px;
+
+    color: rgba(255,255,255,0.65);
+
+    font-size: 13px;
+
+    transition: 0.25s;
+}
+
+.nav-item span {
+
+    width: 20px;
+
+    text-align: center;
+}
+
+.nav-item:hover {
+
+    background: rgba(255,255,255,0.07);
+
+    color: white;
+}
+
+.nav-item.active {
+
+    background: #d5dfd1;
+
+    color: #202820;
+
+    font-weight: 600;
+}
+
+
+/* AI MENU */
+
+.ai-menu {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px;
+
+    margin-top: 25px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #354438,
+            #263229
+        );
+
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.ai-symbol {
+
+    width: 35px;
+    height: 35px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,0.1);
+}
+
+.ai-menu strong {
+
+    display: block;
+
+    font-size: 12px;
+}
+
+.ai-menu small {
+
+    display: block;
+
+    font-size: 9px;
+
+    color: rgba(255,255,255,0.5);
+
+    margin-top: 3px;
+}
+
+.arrow {
+    margin-left: auto;
+}
+
+
+/* SIDEBAR BOTTOM */
+
+.sidebar-bottom {
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+
+    padding-top: 15px;
+}
+
+.bottom-link {
+
+    display: flex;
+
+    gap: 12px;
+
+    padding: 9px 13px;
+
+    color: rgba(255,255,255,0.45);
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   MAIN
+========================================== */
+
+.main-content {
+
+    margin-left: 250px;
+
+    width: calc(100% - 250px);
+
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   TOPBAR
+========================================== */
+
+.topbar {
+
+    height: 72px;
+
+    padding: 0 40px;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    background: rgba(243,245,242,0.9);
+
+    border-bottom: 1px solid #e1e5e0;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 50;
+
+    backdrop-filter: blur(15px);
+}
+
+.mobile-logo {
+
+    display: none;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.mobile-logo span {
+    color: #7c9277;
+}
+
+.topbar-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.icon-button {
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,0.05);
+}
+
+.user-button {
+
+    width: 39px;
+    height: 39px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #29342b;
+
+    color: white;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   JOURNAL PAGE
+========================================== */
+
+.journal-page {
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding: 42px 45px 60px;
+}
+
+
+/* HEADER */
+
+.journal-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 30px;
+}
+
+.section-label {
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: #8d998e;
+
+    margin-bottom: 8px;
+}
+
+.journal-header h1 {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 52px;
+
+    font-weight: 500;
+
+    color: #263027;
+}
+
+.journal-header p:last-child {
+
+    color: #8d958d;
+
+    font-size: 13px;
+
+    margin-top: 7px;
+}
+
+.new-journal-btn {
+
+    border: none;
+
+    padding: 12px 19px;
+
+    border-radius: 25px;
+
+    background: #29372c;
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    transition: 0.3s;
+}
+
+.new-journal-btn span {
+
+    font-size: 18px;
+
+    line-height: 0;
+}
+
+.new-journal-btn:hover {
+
+    background: #405442;
+
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   TOOLS
+========================================== */
+
+.journal-tools {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-bottom: 35px;
+}
+
+.search-box {
+
+    flex: 1;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    background: white;
+
+    border: 1px solid #e3e8e2;
+
+    border-radius: 10px;
+
+    padding: 0 14px;
+}
+
+.search-box span {
+    font-size: 13px;
+}
+
+.search-box input {
+
+    width: 100%;
+
+    border: none;
+
+    outline: none;
+
+    font-size: 12px;
+
+    color: #333;
+}
+
+.search-box input::placeholder {
+    color: #a7aea7;
+}
+
+/* # moodFilter {
+
+} */
+
+#moodFilter {
+
+    width: 145px;
+
+    border: 1px solid #e3e8e2;
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: #657065;
+
+    padding: 0 12px;
+
+    outline: none;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   SECTIONS
+========================================== */
+
+.pinned-section {
+
+    margin-bottom: 38px;
+}
+
+.section-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 23px;
+
+    font-weight: 500;
+}
+
+.section-heading > span:last-child {
+
+    margin-left: auto;
+
+    font-size: 10px;
+
+    color: #9aa29a;
+}
+
+
+/* ==========================================
+   JOURNAL GRID
+========================================== */
+
+.journal-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 16px;
+}
+
+
+/* ==========================================
+   JOURNAL CARD
+========================================== */
+
+.journal-card {
+
+    min-height: 245px;
+
+    padding: 21px;
+
+    border-radius: 15px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(0,0,0,0.06);
+
+    transition: 0.3s;
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.journal-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(40,55,43,0.10);
+}
+
+
+/* PIN */
+
+.card-pin {
+
+    position: absolute;
+
+    right: 15px;
+
+    top: 15px;
+
+    width: 29px;
+    height: 29px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.6);
+
+    backdrop-filter: blur(5px);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.card-pin:hover {
+    background: white;
+}
+
+
+/* CARD DATE */
+
+.card-date {
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    opacity: 0.6;
+
+    margin-bottom: 12px;
+}
+
+
+/* MOOD */
+
+.card-mood {
+
+    font-size: 19px;
+
+    margin-bottom: 10px;
+}
+
+
+/* TITLE */
+
+.journal-card h3 {
+
+    font-family: inherit;
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    margin-bottom: 9px;
+
+    padding-right: 35px;
+}
+
+
+/* CONTENT */
+
+.card-content {
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    opacity: 0.75;
+
+    display: -webkit-box;
+
+    -webkit-line-clamp: 5;
+
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+
+/* CARD FOOTER */
+
+.card-footer {
+
+    margin-top: auto;
+
+    padding-top: 15px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-top: 1px solid rgba(0,0,0,0.07);
+}
+
+.card-footer span {
+
+    font-size: 9px;
+
+    opacity: 0.55;
+}
+
+.card-actions {
+
+    display: flex;
+
+    gap: 5px;
+}
+
+.card-actions button {
+
+    width: 28px;
+    height: 28px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: rgba(255,255,255,0.45);
+
+    font-size: 11px;
+}
+
+.card-actions button:hover {
+    background: white;
+}
+
+
+/* ==========================================
+   BACKGROUNDS
+========================================== */
+
+.bg-paper {
+    background: #f5f5ef;
+}
+
+.bg-cream {
+    background: #f2e7d2;
+}
+
+.bg-green {
+    background: #dfe9dc;
+}
+
+.bg-blue {
+    background: #dfe9ed;
+}
+
+.bg-dark {
+    background: #252c27;
+
+    color: #eef2ed;
+}
+
+.bg-lavender {
+    background: #e8e1ed;
+}
+
+
+/* ==========================================
+   EMPTY
+========================================== */
+
+.empty-state {
+
+    display: none;
+
+    text-align: center;
+
+    padding: 70px 20px;
+}
+
+.empty-icon {
+
+    width: 65px;
+    height: 65px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    background: #e5ece2;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.empty-state h3 {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 25px;
+
+    font-weight: 500;
+
+    margin-top: 15px;
+}
+
+.empty-state p {
+
+    color: #919a91;
+
+    font-size: 12px;
+
+    margin: 7px 0 20px;
+}
+
+.empty-state button {
+
+    border: none;
+
+    padding: 11px 18px;
+
+    border-radius: 20px;
+
+    background: #29372c;
+
+    color: white;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   MODAL
+========================================== */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(20,25,21,0.55);
+
+    backdrop-filter: blur(8px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 500;
+}
+
+.modal.show {
+    display: flex;
+}
+
+
+/* EDITOR */
+
+.journal-editor {
+
+    width: 100%;
+
+    max-width: 720px;
+
+    max-height: 92vh;
+
+    overflow-y: auto;
+
+    background: #f8f9f6;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.25);
+}
+
+
+/* HEADER */
+
+.editor-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    margin-bottom: 25px;
+}
+
+.editor-header p {
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: #899489;
+
+    margin-bottom: 6px;
+}
+
+.editor-header h2 {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 30px;
+
+    font-weight: 500;
+}
+
+.close-button {
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #e8ece6;
+
+    font-size: 20px;
+
+    color: #5c665d;
+}
+
+
+/* ==========================================
+   EDITOR INPUT
+========================================== */
+
+.editor-input {
+
+    margin-bottom: 20px;
+}
+
+.editor-input > label {
+
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    color: #626b63;
+
+    margin-bottom: 8px;
+}
+
+.editor-input > input {
+
+    width: 100%;
+
+    height: 45px;
+
+    border: 1px solid #dfe4dd;
+
+    border-radius: 9px;
+
+    padding: 0 13px;
+
+    outline: none;
+
+    background: white;
+
+    font-size: 13px;
+}
+
+.editor-input > input:focus {
+    border-color: #879b83;
+}
+
+
+/* ==========================================
+   MOOD
+========================================== */
+
+.mood-options {
+
+    display: flex;
+
+    gap: 8px;
+}
+
+.mood-btn {
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #e1e5df;
+
+    border-radius: 9px;
+
+    background: white;
+
+    font-size: 18px;
+
+    transition: 0.2s;
+}
+
+.mood-btn:hover,
+.mood-btn.selected {
+
+    border-color: #81937d;
+
+    background: #e6ede3;
+
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   FONT OPTIONS
+========================================== */
+
+.font-options {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+.font-option {
+
+    border: 1px solid #dfe4dd;
+
+    background: white;
+
+    border-radius: 8px;
+
+    padding: 8px 12px;
+
+    font-size: 11px;
+}
+
+.font-option.active {
+
+    border-color: #778b73;
+
+    background: #e7eee4;
+}
+
+.font-option.playfair {
+    font-family: "Playfair Display", serif;
+}
+
+.font-option.caveat {
+
+    font-family: "Caveat", cursive;
+
+    font-size: 15px;
+}
+
+.font-option.baskerville {
+
+    font-family: "Libre Baskerville", serif;
+}
+
+.font-option.mono {
+
+    font-family: "Roboto Mono", monospace;
+}
+
+
+/* ==========================================
+   COLORS
+========================================== */
+
+.color-options {
+
+    display: flex;
+
+    gap: 9px;
+}
+
+.color-btn {
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    border: 3px solid #f8f9f6;
+
+    outline: 1px solid #dce1db;
+}
+
+.color-btn.active {
+
+    outline: 2px solid #70846c;
+}
+
+
+/* COLORS */
+
+.color-dark {
+    background: #293129;
+}
+
+.color-brown {
+    background: #765548;
+}
+
+.color-green {
+    background: #526b53;
+}
+
+.color-blue {
+    background: #536779;
+}
+
+.color-purple {
+    background: #665774;
+}
+
+
+/* ==========================================
+   BACKGROUND OPTIONS
+========================================== */
+
+.background-options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+.background-option {
+
+    height: 45px;
+
+    border: 2px solid transparent;
+
+    border-radius: 9px;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+.background-option.active {
+
+    border-color: #667c62;
+
+    box-shadow:
+        0 0 0 2px rgba(102,124,98,0.12);
+}
+
+
+/* ==========================================
+   TEXTAREA
+========================================== */
+
+#journalContent {
+
+    width: 100%;
+
+    min-height: 190px;
+
+    resize: vertical;
+
+    border: 1px solid #dfe4dd;
+
+    border-radius: 10px;
+
+    background: white;
+
+    padding: 16px;
+
+    outline: none;
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: #293129;
+}
+
+#journalContent:focus {
+
+    border-color: #879b83;
+}
+
+
+/* ==========================================
+   PIN OPTION
+========================================== */
+
+.pin-option {
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    background: #edf1eb;
+
+    margin-bottom: 22px;
+}
+
+.pin-option label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 11px;
+
+    color: #5d685e;
+
+    cursor: pointer;
+}
+
+.pin-option input {
+
+    accent-color: #667c62;
+}
+
+
+/* ==========================================
+   EDITOR FOOTER
+========================================== */
+
+.editor-footer {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+}
+
+.cancel-btn {
+
+    border: 1px solid #dce2db;
+
+    background: white;
+
+    color: #687268;
+
+    padding: 11px 18px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+}
+
+.save-journal-btn {
+
+    border: none;
+
+    background: #29372c;
+
+    color: white;
+
+    padding: 11px 20px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+.save-journal-btn span {
+    margin-left: 8px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+
+        margin-left: 220px;
+
+        width: calc(100% - 220px);
+    }
+
+    .journal-page {
+
+        padding: 35px 25px;
+    }
+
+    .journal-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 750px) {
+
+    .sidebar {
+
+        width: 0;
+
+        padding: 0;
+
+        overflow: hidden;
+    }
+
+    .main-content {
+
+        margin-left: 0;
+
+        width: 100%;
+    }
+
+    .mobile-logo {
+        display: block;
+    }
+
+    .topbar {
+
+        justify-content: space-between;
+
+        padding: 0 20px;
+    }
+
+    .journal-page {
+
+        padding: 25px 18px;
+    }
+
+    .journal-header {
+
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    .journal-header h1 {
+
+        font-size: 40px;
+    }
+
+    .journal-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .journal-tools {
+
+        flex-direction: column;
+    }
+
+    #moodFilter {
+
+        width: 100%;
+
+        height: 45px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .journal-header {
+
+        flex-direction: column;
+    }
+
+    .new-journal-btn {
+
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .journal-editor {
+
+        padding: 22px;
+
+        border-radius: 15px;
+    }
+
+    .background-options {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ECHO | Planner</title>
+
+    <link
+        rel="stylesheet"
+        href="./planner.css"
+    >
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            ECHO<span>.</span>
+        </div>
+
+        <div class="profile">
+
+            <div
+                class="profile-image"
+                id="profileInitial"
+            >
+                ?
+            </div>
+
+            <div class="profile-info">
+
+                <h4 id="userName">
+                    User
+                </h4>
+
+                <span>
+                    My personal space
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <p class="nav-title">MAIN</p>
+
+            <a
+                href="home.html"
+                class="nav-item"
+            >
+                <span>⌂</span>
+                Home
+            </a>
+
+            <a
+                href="journal.html"
+                class="nav-item"
+            >
+                <span>📔</span>
+                Journal
+            </a>
+
+            <a
+                href="memories.html"
+                class="nav-item"
+            >
+                <span>📸</span>
+                Memories
+            </a>
+
+            <a
+                href="./memories.html"
+                class="nav-item"
+            >
+                <span>🎙</span>
+                Voice
+            </a>
+
+            <a
+                href="./memories.html"
+                class="nav-item"
+            >
+                <span>🎥</span>
+                Videos
+            </a>
+
+
+            <p class="nav-title second-title">
+                ORGANIZE
+            </p>
+
+            <a
+                href="planner.html"
+                class="nav-item active"
+            >
+                <span>✓</span>
+                Planner
+            </a>
+
+            <a
+                href="./places.html"
+                class="nav-item"
+            >
+                <span>📍</span>
+                Places
+            </a>
+
+            <a
+                href="./books.html"
+                class="nav-item"
+            >
+                <span>📚</span>
+                Books
+            </a>
+
+            <a
+                href="./map.html"
+                class="nav-item"
+            >
+                <span>🗺</span>
+                Map
+            </a>
+
+
+            <div class="ai-menu">
+
+                <div class="ai-symbol">
+                    ✦
+                </div>
+
+                <div>
+
+                    <strong>
+                        AI Friend
+                    </strong>
+
+                    <small>
+                        Talk to ECHO
+                    </small>
+
+                </div>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </div>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="bottom-link">
+                ⚙ <span>Settings</span>
+            </a>
+
+            <a href="#" class="bottom-link">
+                ? <span>Help</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="mobile-logo">
+                ECHO<span>.</span>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="icon-button">
+                    🔔
+                </button>
+
+                <button
+                    class="user-button"
+                    id="topUserInitial"
+                >
+                    ?
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE -->
+
+        <div class="planner-page">
+
+
+            <!-- HEADER -->
+
+            <section class="planner-header">
+
+                <div>
+
+                    <p class="section-label">
+                        ORGANIZE YOUR DAY
+                    </p>
+
+                    <h1>
+                        Planner
+                    </h1>
+
+                    <p>
+                        Small steps every day become
+                        big things.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="add-task-btn"
+                    onclick="openTaskEditor()"
+                >
+                    <span>+</span>
+                    New Task
+                </button>
+
+            </section>
+
+
+            <!-- DATE -->
+
+            <div class="date-bar">
+
+                <div>
+
+                    <strong id="todayDate">
+                        Today
+                    </strong>
+
+                    <span id="currentDate">
+                    </span>
+
+                </div>
+
+                <button
+                    onclick="goToday()"
+                    class="today-btn"
+                >
+                    Today
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats">
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">
+                        📋
+                    </span>
+
+                    <div>
+
+                        <strong id="totalTasks">
+                            0
+                        </strong>
+
+                        <small>
+                            Total Tasks
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">
+                        ⏳
+                    </span>
+
+                    <div>
+
+                        <strong id="pendingTasks">
+                            0
+                        </strong>
+
+                        <small>
+                            Pending
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">
+                        ✓
+                    </span>
+
+                    <div>
+
+                        <strong id="completedTasks">
+                            0
+                        </strong>
+
+                        <small>
+                            Completed
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">
+                        ⭐
+                    </span>
+
+                    <div>
+
+                        <strong id="importantTasks">
+                            0
+                        </strong>
+
+                        <small>
+                            Important
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TOOLS -->
+
+            <section class="planner-tools">
+
+                <div class="search-box">
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search tasks..."
+                    >
+
+                </div>
+
+
+                <select id="filterSelect">
+
+                    <option value="all">
+                        All Tasks
+                    </option>
+
+                    <option value="today">
+                        Today
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="completed">
+                        Completed
+                    </option>
+
+                    <option value="important">
+                        Important
+                    </option>
+
+                </select>
+
+
+                <select id="priorityFilter">
+
+                    <option value="all">
+                        All Priority
+                    </option>
+
+                    <option value="high">
+                        🔴 High
+                    </option>
+
+                    <option value="medium">
+                        🟡 Medium
+                    </option>
+
+                    <option value="low">
+                        🟢 Low
+                    </option>
+
+                </select>
+
+            </section>
+
+
+            <!-- TODAY -->
+
+            <section class="task-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span>
+                            ☀️
+                        </span>
+
+                        <h2>
+                            Today's Tasks
+                        </h2>
+
+                    </div>
+
+                    <span
+                        id="todayTaskCount"
+                        class="section-count"
+                    >
+                        0
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="todayTasksList"
+                    class="task-list"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- UPCOMING -->
+
+            <section class="task-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span>
+                            📅
+                        </span>
+
+                        <h2>
+                            Upcoming
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="upcomingTasksList"
+                    class="task-list"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- EMPTY -->
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <div class="empty-icon">
+                    ✓
+                </div>
+
+                <h3>
+                    Nothing here yet.
+                </h3>
+
+                <p>
+                    Add a task and start planning
+                    your day.
+                </p>
+
+                <button
+                    onclick="openTaskEditor()"
+                >
+                    Create your first task
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- TASK MODAL -->
+
+<div
+    class="modal"
+    id="taskModal"
+>
+
+    <div class="task-editor">
+
+        <div class="editor-header">
+
+            <div>
+
+                <p>
+                    PLAN A MOMENT
+                </p>
+
+                <h2 id="editorTitle">
+                    New Task
+                </h2>
+
+            </div>
+
+            <button
+                class="close-button"
+                onclick="closeTaskEditor()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- TITLE -->
+
+        <div class="editor-input">
+
+            <label>
+                Task
+            </label>
+
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="What do you want to accomplish?"
+            >
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="editor-input">
+
+            <label>
+                Note
+            </label>
+
+            <textarea
+                id="taskDescription"
+                placeholder="Add some details..."
+            ></textarea>
+
+        </div>
+
+
+        <!-- DATE + TIME -->
+
+        <div class="form-row">
+
+            <div class="editor-input">
+
+                <label>
+                    Due Date
+                </label>
+
+                <input
+                    type="date"
+                    id="taskDate"
+                >
+
+            </div>
+
+
+            <div class="editor-input">
+
+                <label>
+                    Time
+                </label>
+
+                <input
+                    type="time"
+                    id="taskTime"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- PRIORITY -->
+
+        <div class="editor-input">
+
+            <label>
+                Priority
+            </label>
+
+            <div class="priority-options">
+
+                <button
+                    type="button"
+                    class="priority-btn"
+                    data-priority="high"
+                    onclick="selectPriority('high')"
+                >
+                    🔴 High
+                </button>
+
+                <button
+                    type="button"
+                    class="priority-btn active"
+                    data-priority="medium"
+                    onclick="selectPriority('medium')"
+                >
+                    🟡 Medium
+                </button>
+
+                <button
+                    type="button"
+                    class="priority-btn"
+                    data-priority="low"
+                    onclick="selectPriority('low')"
+                >
+                    🟢 Low
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORY -->
+
+        <div class="editor-input">
+
+            <label>
+                Category
+            </label>
+
+            <select id="taskCategory">
+
+                <option value="personal">
+                    Personal
+                </option>
+
+                <option value="work">
+                    Work
+                </option>
+
+                <option value="study">
+                    Study
+                </option>
+
+                <option value="health">
+                    Health
+                </option>
+
+                <option value="other">
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- IMPORTANT -->
+
+        <div class="important-option">
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    id="taskImportant"
+                >
+
+                <span>
+                    ⭐ Mark as important
+                </span>
+
+            </label>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="editor-footer">
+
+            <button
+                class="cancel-btn"
+                onclick="closeTaskEditor()"
+            >
+                Cancel
+            </button>
+
+            <button
+                class="save-task-btn"
+                onclick="saveTask()"
+            >
+                Save Task
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="./planner.js"></script>
+
+</body>
+
+</html>

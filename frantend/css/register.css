@@ -1,0 +1,414 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+
+    background: #eef1ed;
+
+    color: #293129;
+}
+
+
+/* ==============================
+   MAIN
+============================== */
+
+.auth-container {
+
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+}
+
+
+/* ==============================
+   LEFT IMAGE
+============================== */
+
+.auth-image {
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(20, 27, 22, 0.55),
+            rgba(20, 27, 22, 0.65)
+        ),
+        url("https://i.pinimg.com/1200x/bb/17/d0/bb17d05b733c8e39c021bf8fa38148a6.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+.image-overlay {
+
+    height: 100%;
+
+    padding: 45px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    color: white;
+}
+
+
+.echo-logo {
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+.echo-logo span,
+.mobile-logo span {
+
+    color: #b9c9b5;
+}
+
+
+.image-content {
+
+    max-width: 500px;
+
+    margin-bottom: 60px;
+}
+
+.image-content p {
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    color: rgba(255,255,255,0.7);
+
+    margin-bottom: 20px;
+}
+
+.image-content h1 {
+
+    font-family: Georgia, serif;
+
+    font-size: 60px;
+
+    line-height: 1;
+
+    font-weight: normal;
+
+    margin-bottom: 25px;
+}
+
+.image-content span {
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: rgba(255,255,255,0.7);
+}
+
+
+/* ==============================
+   FORM SIDE
+============================== */
+
+.auth-form-container {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 40px;
+}
+
+.auth-form {
+
+    width: 100%;
+
+    max-width: 430px;
+}
+
+
+.mobile-logo {
+
+    display: none;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 40px;
+}
+
+
+.form-label {
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #82927e;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.auth-form h2 {
+
+    font-family: Georgia, serif;
+
+    font-size: 38px;
+
+    font-weight: normal;
+
+    margin-bottom: 8px;
+}
+
+.form-description {
+
+    font-size: 13px;
+
+    color: #8b938b;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==============================
+   PROFILE
+============================== */
+
+.profile-upload {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.profile-preview {
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #dce5da;
+
+    color: #61725e;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    overflow: hidden;
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+.profile-upload label {
+
+    font-size: 12px;
+
+    color: #687267;
+
+    cursor: pointer;
+}
+
+.profile-upload input {
+
+    display: none;
+}
+
+
+/* ==============================
+   INPUTS
+============================== */
+
+.input-group {
+
+    margin-bottom: 18px;
+}
+
+.input-group label {
+
+    display: block;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #555e56;
+
+    margin-bottom: 7px;
+}
+
+.input-group input {
+
+    width: 100%;
+
+    height: 48px;
+
+    border: 1px solid #dce1db;
+
+    border-radius: 9px;
+
+    background: white;
+
+    padding: 0 15px;
+
+    outline: none;
+
+    font-size: 13px;
+
+    color: #333;
+
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+
+    border-color: #879b82;
+
+    box-shadow:
+        0 0 0 3px rgba(135,155,130,0.12);
+}
+
+
+/* ==============================
+   MESSAGE
+============================== */
+
+#message {
+
+    min-height: 18px;
+
+    font-size: 11px;
+
+    margin-bottom: 8px;
+}
+
+
+/* ==============================
+   BUTTON
+============================== */
+
+.auth-button {
+
+    width: 100%;
+
+    height: 50px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #29372c;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.auth-button span {
+
+    margin-left: 10px;
+}
+
+.auth-button:hover {
+
+    background: #405442;
+
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   SWITCH
+============================== */
+
+.switch-page {
+
+    text-align: center;
+
+    margin-top: 22px;
+
+    font-size: 12px;
+
+    color: #929991;
+}
+
+.switch-page a {
+
+    color: #61765e;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+    margin-left: 4px;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 800px) {
+
+    .auth-container {
+
+        grid-template-columns: 1fr;
+    }
+
+    .auth-image {
+
+        display: none;
+    }
+
+    .mobile-logo {
+
+        display: block;
+    }
+
+    .auth-form-container {
+
+        min-height: 100vh;
+
+        padding: 30px 25px;
+    }
+}

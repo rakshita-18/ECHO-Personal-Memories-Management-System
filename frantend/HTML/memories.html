@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ECHO | Memories</title>
+
+    <link
+        rel="stylesheet"
+        href="./memories.css"
+    >
+
+
+<style>
+/* ECHO album improvements */
+.album-preview {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 2px;
+    overflow: hidden;
+    background: #e8ece7;
+}
+.album-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.album-preview.single img {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+}
+.album-card {
+    cursor: pointer;
+}
+.album-card .memory-media {
+    position: relative;
+}
+.album-card .album-delete-btn {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    z-index: 5;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.92);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+}
+.album-card .album-delete-btn:hover {
+    transform: scale(1.05);
+}
+.album-count {
+    font-size: 12px;
+    color: #78847b;
+    margin-top: 4px;
+}
+#albumNameGroup small {
+    display: block;
+    margin-top: 6px;
+    color: #7a857d;
+}
+.photo-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+.photo-preview-grid img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+</style>
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            ECHO<span>.</span>
+        </div>
+
+
+        <div class="profile">
+
+            <div
+                class="profile-image"
+                id="profileInitial"
+            >
+                ?
+            </div>
+
+            <div class="profile-info">
+
+                <h4 id="userName">
+                    User
+                </h4>
+
+                <span>
+                    My personal space
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <p class="nav-title">
+                MAIN
+            </p>
+
+
+            <a
+                href="home.html"
+                class="nav-item"
+            >
+                <span>⌂</span>
+                Home
+            </a>
+
+
+            <a
+                href="./journal.html"
+                class="nav-item"
+            >
+                <span>📔</span>
+                Journal
+            </a>
+
+
+            <a
+                href="./memories.html"
+                class="nav-item active"
+            >
+                <span>📸</span>
+                Memories
+            </a>
+
+
+            <a href="./memories.html" class="nav-item">
+                <span>🎙</span>
+                Voice
+            </a>
+
+
+            <a href="./memories.html" class="nav-item">
+                <span>🎥</span>
+                Videos
+            </a>
+
+
+            <p class="nav-title second-title">
+                ORGANIZE
+            </p>
+
+
+            <a href="./planner.html" class="nav-item">
+                <span>✓</span>
+                Planner
+            </a>
+
+
+            <a href="./places.html" class="nav-item">
+                <span>📍</span>
+                Places
+            </a>
+
+
+            <a href="./books.html" class="nav-item">
+                <span>📚</span>
+                Books
+            </a>
+
+
+            <a href="map.html" class="nav-item">
+                <span>🗺</span>
+                Map
+            </a>
+
+
+            <div class="ai-menu">
+
+                <div class="ai-symbol">
+                    ✦
+                </div>
+
+                <div>
+
+                    <strong>
+                        AI Friend
+                    </strong>
+
+                    <small>
+                        Talk to ECHO
+                    </small>
+
+                </div>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </div>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="bottom-link">
+                ⚙ <span>Settings</span>
+            </a>
+
+            <a href="#" class="bottom-link">
+                ? <span>Help</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =================================
+         MAIN
+    ================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="mobile-logo">
+                ECHO<span>.</span>
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button class="icon-button">
+                    🔔
+                </button>
+
+                <button
+                    class="user-button"
+                    id="topUserInitial"
+                >
+                    ?
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================
+             PAGE
+        ================================== -->
+
+        <div class="memories-page">
+
+
+            <!-- HEADER -->
+
+            <section class="memories-header">
+
+                <div>
+
+                    <p class="section-label">
+                        YOUR LIFE IN MOMENTS
+                    </p>
+
+                    <h1>
+                        Memories
+                    </h1>
+
+                    <p>
+                        Keep the little moments
+                        worth remembering.
+                    </p>
+
+                </div>
+<button
+    type="button"
+    class="add-task-btn"
+    id="addMemoryButton"
+    onclick="openMemoryEditor()"
+>
+    <span>+</span> Add Memory
+</button>
+
+                
+            </section>
+
+
+
+            <!-- SEARCH -->
+
+            <section class="memory-tools">
+
+                <div class="search-box">
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search your memories..."
+                    >
+
+                </div>
+
+            </section>
+
+
+
+            <!-- FILTERS -->
+
+            <section class="memory-filters">
+
+                <button
+                    class="filter-btn active"
+                    data-filter="all"
+                    onclick="filterMemories('all', this)"
+                >
+                    All
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="photo"
+                    onclick="filterMemories('photo', this)"
+                >
+                    📸 Photos
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="video"
+                    onclick="filterMemories('video', this)"
+                >
+                    🎥 Videos
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="reel"
+                    onclick="filterMemories('reel', this)"
+                >
+                    🎬 Reels
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="voice"
+                    onclick="filterMemories('voice', this)"
+                >
+                    🎙 Voice
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="favorite"
+                    onclick="filterMemories('favorite', this)"
+                >
+                    ⭐ Favorites
+                </button>
+
+            </section>
+<!-- =====================================================
+     MEMORY STATISTICS
+     ===================================================== -->
+
+<div class="memory-stats">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            📸
+        </div>
+
+        <div class="stat-info">
+
+            <span class="stat-number"
+                  id="photoAlbumCount">
+                0
+            </span>
+
+            <span class="stat-label">
+                Photo Albums
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🎥
+        </div>
+
+        <div class="stat-info">
+
+            <span class="stat-number"
+                  id="videoAlbumCount">
+                0
+            </span>
+
+            <span class="stat-label">
+                Video Albums
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🎬
+        </div>
+
+        <div class="stat-info">
+
+            <span class="stat-number"
+                  id="reelCount">
+                0
+            </span>
+
+            <span class="stat-label">
+                Reels
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🎙️
+        </div>
+
+        <div class="stat-info">
+
+            <span class="stat-number"
+                  id="voiceCount">
+                0
+            </span>
+
+            <span class="stat-label">
+                Voice
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            ⭐
+        </div>
+
+        <div class="stat-info">
+
+            <span class="stat-number"
+                  id="favoriteCount">
+                0
+            </span>
+
+            <span class="stat-label">
+                Favorites
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+            <!-- MEMORY COUNT -->
+
+            <div class="memory-summary">
+
+                <span id="memoryCount">
+                    0 memories
+                </span>
+
+            </div>
+
+
+
+            <!-- MEMORY GRID -->
+
+            <section
+                class="memory-grid"
+                id="memoryGrid"
+            >
+            </section>
+
+
+
+            <!-- EMPTY STATE -->
+
+            <section
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <div class="empty-icon">
+                    📸
+                </div>
+
+                <h2>
+                    Start collecting moments.
+                </h2>
+
+                <p>
+                    Add your first photo, video,
+                    voice note or reel.
+                </p>
+
+                <button
+                    onclick="openMemoryEditor()"
+                >
+                    Add your first memory
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<!-- =================================
+     MEMORY MODAL
+================================== -->
+
+<div
+    class="modal"
+    id="memoryModal"
+>
+
+    <div class="memory-editor">
+
+
+        <!-- HEADER -->
+
+        <div class="editor-header">
+
+            <div>
+
+                <p>
+                    SAVE A MOMENT
+                </p>
+
+                <h2>
+                    Add Memory
+                </h2>
+
+            </div>
+
+
+            <button
+                class="close-button"
+                onclick="closeMemoryEditor()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+
+        <!-- TYPE -->
+
+        <div class="editor-input">
+
+            <label>
+                Memory type
+            </label>
+
+
+            <div class="type-options">
+
+                <button
+                    class="type-btn active"
+                    data-type="photo"
+                    onclick="selectMemoryType('photo')"
+                >
+                    📸
+                    <span>Photo</span>
+                </button>
+
+
+                <button
+                    class="type-btn"
+                    data-type="video"
+                    onclick="selectMemoryType('video')"
+                >
+                    🎥
+                    <span>Video</span>
+                </button>
+
+
+                <button
+                    class="type-btn"
+                    data-type="reel"
+                    onclick="selectMemoryType('reel')"
+                >
+                    🎬
+                    <span>Reel</span>
+                </button>
+
+
+                <button
+                    class="type-btn"
+                    data-type="voice"
+                    onclick="selectMemoryType('voice')"
+                >
+                    🎙
+                    <span>Voice</span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FILE -->
+
+        <!-- =================================
+     MEDIA SECTION
+================================== -->
+
+<div class="editor-input">
+
+    <label>
+        Add your memory
+    </label>
+
+    <!-- Upload -->
+    <div class="media-actions">
+
+        <label class="upload-button">
+
+            📁 Choose File
+
+            <input
+                type="file"
+                id="memoryFile"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+        </label>
+
+
+        <button
+            type="button"
+            class="record-button"
+            id="recordButton"
+            onclick="toggleRecording()"
+        >
+            🎙 Start Recording
+        </button>
+
+    </div>
+
+
+    <!-- Recording Timer -->
+
+    <div
+        class="recording-timer"
+        id="recordingTimer"
+    >
+        00:00
+    </div>
+
+
+    <!-- Preview -->
+
+    <div
+        class="file-preview"
+        id="filePreview"
+    >
+        Choose one or multiple files.
+    </div>
+
+
+    <!-- Download -->
+
+    <a
+        id="downloadRecording"
+        class="download-recording"
+        download
+    >
+        💾 Download Recording
+    </a>
+
+</div>
+
+
+
+        <!-- ALBUM NAME -->
+
+        <div class="editor-input" id="albumNameGroup">
+
+            <label>
+                Album name
+            </label>
+
+            <input
+                type="text"
+                id="albumName"
+                placeholder="e.g. Pune Trip, Birthday, College Memories..."
+            >
+
+            <small>
+                Select multiple photos to save them as one album.
+            </small>
+
+        </div>
+
+
+        <!-- TITLE -->
+
+        <div class="editor-input">
+
+            <label>
+                Title
+            </label>
+
+            <input
+                type="text"
+                id="memoryTitle"
+                placeholder="Give this moment a name..."
+            >
+
+        </div>
+
+
+
+        <!-- PLACE -->
+
+        <div class="editor-input">
+
+            <label>
+                Place
+            </label>
+
+            <input
+                type="text"
+                id="memoryPlace"
+                placeholder="Where did this happen?"
+            >
+
+        </div>
+
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="editor-input">
+
+            <label>
+                Note
+            </label>
+
+            <textarea
+                id="memoryDescription"
+                placeholder="Write something about this moment..."
+            ></textarea>
+
+        </div>
+
+
+
+        <!-- FAVORITE -->
+
+        <div class="favorite-option">
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    id="memoryFavorite"
+                >
+
+                <span>
+                    ⭐ Add to favorites
+                </span>
+
+            </label>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <div class="editor-footer">
+
+            <button
+                class="cancel-btn"
+                onclick="closeMemoryEditor()"
+            >
+                Cancel
+            </button>
+
+
+            <button
+                class="save-memory-btn"
+                onclick="saveMemory()"
+            >
+                Save Memory
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<div id="videoAlbumViewer" class="album-viewer">
+
+    <div class="album-viewer-content">
+
+        <button
+            onclick="closeVideoAlbum()"
+        >
+            ✕
+        </button>
+
+        <h2 id="videoAlbumViewerTitle">
+            My Videos
+        </h2>
+
+        <video
+            id="videoAlbumPlayer"
+            controls
+            playsinline
+        ></video>
+
+        <p id="videoAlbumFileName"></p>
+
+        <p id="videoAlbumCounter">
+            1 / 1
+        </p>
+
+        <div class="album-controls">
+
+            <button
+                onclick="previousVideoAlbumItem()"
+            >
+                ← Previous
+            </button>
+
+            <button
+                onclick="nextVideoAlbumItem()"
+            >
+                Next →
+            </button>
+
+        </div>
+
+        <div class="album-download-controls">
+
+            <button
+                onclick="downloadCurrentVideo()"
+            >
+                ⬇ Download Video
+            </button>
+
+            <button
+                onclick="downloadAllVideos()"
+            >
+                ⬇ Download All
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="./memories.js"></script>
+<!-- =========================================
+     ALBUM VIEWER
+========================================= -->
+
+<div
+    id="albumViewer"
+    class="album-viewer"
+>
+
+    <div class="album-viewer-content">
+
+        <button
+            class="album-close"
+            onclick="closeAlbum()"
+        >
+            ✕
+        </button>
+
+
+        <h2 id="albumViewerTitle">
+            Album
+        </h2>
+
+
+        <div
+            class="album-main-image"
+        >
+
+            <img
+                id="albumMainImage"
+                src=""
+                alt="Album photo"
+            >
+
+        </div>
+
+
+        <div
+            class="album-navigation"
+        >
+
+            <button
+                onclick="previousAlbumPhoto()"
+            >
+                ←
+            </button>
+
+
+            <span
+                id="albumPhotoCounter"
+            >
+                1 / 1
+            </span>
+
+
+            <button
+                onclick="nextAlbumPhoto()"
+            >
+                →
+            </button>
+
+        </div>
+
+
+        <div
+            id="albumThumbnails"
+            class="album-thumbnails"
+        >
+        </div>
+
+
+        <div
+            class="album-actions"
+        >
+
+            <button
+                onclick="downloadCurrentPhoto()"
+            >
+                ⬇ Download Photo
+            </button>
+
+
+            <button
+                onclick="downloadAllPhotos()"
+            >
+                ⬇ Download All
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ECHO | Home</title>
+
+    <link rel="stylesheet" href="home.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <!-- Logo -->
+        <div class="logo">
+            ECHO<span>.</span>
+        </div>
+
+
+        <!-- Profile -->
+        <div class="profile-image" id="profileInitial">
+    ?
+</div>
+
+<div class="profile-info">
+    <h4 id="profileName">User</h4>
+    <span>My personal space</span>
+</div>
+
+        <!-- Navigation -->
+
+        <nav class="navigation">
+
+            <p class="nav-title">MAIN</p>
+
+            <a href="./index.html" class="nav-item active">
+                <span>⌂</span>
+                <p>Home</p>
+            </a>
+
+            <a href="./journal.html" class="nav-item">
+                <span>📔</span>
+                <p>Journal</p>
+            </a>
+
+            <a href="./memories.html" class="nav-item">
+                <span>📸</span>
+                <p>Memories</p>
+            </a>
+
+            <a href="./memories.html" class="nav-item">
+                <span>🎙</span>
+                <p>Voice</p>
+            </a>
+
+            <a href="./memories.html" class="nav-item">
+                <span>🎥</span>
+                <p>Videos</p>
+            </a>
+
+
+            <p class="nav-title second-title">ORGANIZE</p>
+
+            <a href="./planner.html" class="nav-item">
+                <span>✓</span>
+                <p>Planner</p>
+            </a>
+
+            <a href="./places.html" class="nav-item">
+                <span>📍</span>
+                <p>Places</p>
+            </a>
+
+            <a href="./books.html" class="nav-item">
+                <span>📚</span>
+                <p>Books</p>
+            </a>
+
+            <a href="./map.html" class="nav-item">
+                <span>🗺</span>
+                <p>Map</p>
+            </a>
+
+
+            <!-- AI -->
+
+            <div class="ai-menu">
+
+                <div class="ai-symbol">
+                    ✦
+                </div>
+
+                <div>
+                    <strong>AI Friend</strong>
+                    <small>Talk to ECHO</small>
+                </div>
+
+                <span class="arrow">→</span>
+
+            </div>
+
+        </nav>
+
+
+        <!-- Bottom -->
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="bottom-link">
+                ⚙ <span>Settings</span>
+            </a>
+
+            <a href="#" class="bottom-link">
+                ? <span>Help</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="mobile-logo">
+                ECHO<span>.</span>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="icon-button">
+                    🔔
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="user-button">
+                    R
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <div class="dashboard">
+
+
+            <!-- GREETING -->
+
+            <section class="greeting">
+
+                <div>
+
+                    <p class="date">
+                        THURSDAY, AUGUST 13, 2026
+                    </p>
+
+                    <h1>
+    Good evening,
+    <span id="greetingName">User.</span>
+</h1>
+
+                    <p class="subtitle">
+                        Take a moment. Tell me about your day.
+                    </p>
+
+                </div>
+
+                <div class="greeting-decoration">
+                    ✦
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ENTRY -->
+
+            <section class="quick-entry">
+
+                <div class="entry-header">
+
+                    <div class="entry-icon">
+                        ✎
+                    </div>
+
+                    <div>
+                        <h3>What happened today?</h3>
+
+                        <p>
+                            Capture a thought, memory or little moment.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <textarea
+                    id="journalText"
+                    placeholder="Write something about your day..."
+                ></textarea>
+
+
+                <div class="entry-footer">
+
+                    <div class="entry-options">
+
+                        <button title="Add photo">
+                            📸
+                        </button>
+
+                        <button title="Record voice">
+                            🎙
+                        </button>
+
+                        <button title="Add location">
+                            📍
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="save-button"
+                        onclick="saveEntry()"
+                    >
+                        Save Memory
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="overview">
+
+                <div class="overview-card">
+
+                    <div class="overview-icon photo-icon">
+                        📸
+                    </div>
+
+                    <div>
+                        <span>Memories</span>
+                        <strong>24</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <div class="overview-icon journal-icon">
+                        📔
+                    </div>
+
+                    <div>
+                        <span>Journals</span>
+                        <strong>12</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <div class="overview-icon task-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <span>Tasks</span>
+                        <strong>5</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <div class="overview-icon place-icon">
+                        📍
+                    </div>
+
+                    <div>
+                        <span>Places</span>
+                        <strong>18</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TWO COLUMN AREA -->
+
+            <section class="content-grid">
+
+
+                <!-- TODAY'S MEMORIES -->
+
+                <div class="section-card memories-section">
+
+                    <div class="section-header">
+
+                        <div>
+                            <p class="section-label">
+                                YOUR DAY
+                            </p>
+
+                            <h2>
+                                Today's Memories
+                            </h2>
+                        </div>
+
+                        <a href="#">
+                            View all →
+                        </a>
+
+                    </div>
+
+
+                    <div class="memory-grid">
+
+
+                        <div class="memory-card memory-photo">
+
+                            <div class="memory-overlay"></div>
+
+                            <div class="memory-content">
+
+                                <span>📸</span>
+
+                                <h3>
+                                    A quiet evening
+                                </h3>
+
+                                <p>
+                                    Photo · 6:24 PM
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="memory-card memory-journal">
+
+                            <div class="memory-content light-content">
+
+                                <span>📔</span>
+
+                                <h3>
+                                    Today's thoughts
+                                </h3>
+
+                                <p>
+                                    Journal · 4:10 PM
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="memory-card memory-voice">
+
+                            <div class="memory-content light-content">
+
+                                <span>🎙</span>
+
+                                <h3>
+                                    Voice note
+                                </h3>
+
+                                <p>
+                                    02:34 · 2:30 PM
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="memory-card memory-place">
+
+                            <div class="memory-content light-content">
+
+                                <span>📍</span>
+
+                                <h3>
+                                    New place
+                                </h3>
+
+                                <p>
+                                    Belagavi · 1:15 PM
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+
+                <div class="right-column">
+
+
+                    <!-- TASKS -->
+
+                    <div class="section-card tasks-card">
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <p class="section-label">
+                                    TODAY
+                                </p>
+
+                                <h2>
+                                    Your Plans
+                                </h2>
+
+                            </div>
+
+                            <a href="#">
+                                + Add
+                            </a>
+
+                        </div>
+
+
+                        <div class="task-list">
+
+
+                            <label class="task">
+
+                                <input type="checkbox">
+
+                                <span>
+                                    Complete Java practice
+                                </span>
+
+                            </label>
+
+
+                            <label class="task">
+
+                                <input type="checkbox">
+
+                                <span>
+                                    Read 20 pages
+                                </span>
+
+                            </label>
+
+
+                            <label class="task">
+
+                                <input type="checkbox">
+
+                                <span>
+                                    Work on ECHO
+                                </span>
+
+                            </label>
+
+
+                            <label class="task completed">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span>
+                                    Morning walk
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <a href="#" class="view-planner">
+                            Open Planner →
+                        </a>
+
+                    </div>
+
+
+                    <!-- AI FRIEND -->
+
+                    <div class="ai-card">
+
+                        <div class="ai-glow"></div>
+
+                        <div class="ai-card-content">
+
+                            <div class="ai-card-top">
+
+                                <div class="ai-avatar">
+                                    ✦
+                                </div>
+
+                                <span>
+                                    ECHO AI
+                                </span>
+
+                            </div>
+
+
+                            <h2>
+                                I'm here.
+                            </h2>
+
+                            <p>
+                                Want to talk about your day,
+                                plan tomorrow, or simply chat?
+                            </p>
+
+
+                            <button class="talk-button">
+                                Talk to ECHO
+                                <span>→</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- QUOTE -->
+
+            <section class="daily-quote">
+
+                <span>✦</span>
+
+                <p>
+                    "The smallest moments often become
+                    the memories we treasure most."
+                </p>
+
+                <span>✦</span>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+function saveEntry() {
+
+    const text = document.getElementById("journalText").value;
+
+    if (text.trim() === "") {
+
+        alert("Write something first.");
+
+        return;
+    }
+
+    alert("Memory saved! ✦");
+
+    document.getElementById("journalText").value = "";
+
+}
+
+</script>
+<script src="./home.js"></script>
+</body>
+</html>

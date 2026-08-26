@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ECHO | Life Quest</title>
+
+    <link rel="stylesheet" href="map.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            ECHO<span>.</span>
+        </div>
+
+        <div class="profile">
+
+            <div class="profile-image" id="profileInitial">
+                ?
+            </div>
+
+            <div class="profile-info">
+                <h4 id="userName">User</h4>
+                <span>My personal space</span>
+            </div>
+
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-title">MAIN</p>
+
+            <a href="home.html" class="nav-item">
+                <span>⌂</span>
+                Home
+            </a>
+
+            <a href="journal.html" class="nav-item">
+                <span>📔</span>
+                Journal
+            </a>
+
+            <a href="memories.html" class="nav-item">
+                <span>📸</span>
+                Memories
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>🎙</span>
+                Voice
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>🎥</span>
+                Videos
+            </a>
+
+            <p class="nav-title second-title">ORGANIZE</p>
+
+            <a href="planner.html" class="nav-item">
+                <span>✓</span>
+                Planner
+            </a>
+
+            <a href="places.html" class="nav-item">
+                <span>📍</span>
+                Places
+            </a>
+
+            <a href="books.html" class="nav-item">
+                <span>📚</span>
+                Books
+            </a>
+
+            <a href="life-map.html" class="nav-item active">
+                <span>🎮</span>
+                Life Map
+            </a>
+
+            <div class="ai-menu">
+
+                <div class="ai-symbol">✦</div>
+
+                <div>
+                    <strong>AI Friend</strong>
+                    <small>Talk to ECHO</small>
+                </div>
+
+                <span class="arrow">→</span>
+
+            </div>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="bottom-link">
+                ⚙ <span>Settings</span>
+            </a>
+
+            <a href="#" class="bottom-link">
+                ? <span>Help</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="mobile-logo">
+                ECHO<span>.</span>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="xp-mini">
+                    ⭐
+                    <span id="topXP">0 XP</span>
+                </div>
+
+                <div class="level-mini">
+                    LV <span id="topLevel">1</span>
+                </div>
+
+                <button class="user-button" id="topUserInitial">
+                    ?
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <div class="quest-page">
+
+            <!-- HEADER -->
+            <section class="quest-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        YOUR PERSONAL ADVENTURE
+                    </p>
+
+                    <h1>
+                        Life Quest
+                    </h1>
+
+                    <p class="subtitle">
+                        Every goal is a mission.
+                        Every completed mission moves
+                        your story forward.
+                    </p>
+
+                </div>
+
+                <button
+                    class="add-level-button"
+                    id="addLevelButton">
+
+                    <span>+</span>
+                    Create Level
+
+                </button>
+
+            </section>
+
+
+            <!-- PLAYER -->
+            <section class="player-card">
+
+                <div class="player-avatar">
+                    <span id="playerInitial">?</span>
+                </div>
+
+                <div class="player-details">
+
+                    <p>CURRENT ADVENTURE</p>
+
+                    <h2 id="playerName">
+                        Player
+                    </h2>
+
+                    <div class="level-text">
+                        LEVEL
+                        <strong id="playerLevel">
+                            1
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="xp-area">
+
+                    <div class="xp-label">
+
+                        <span>EXPERIENCE</span>
+
+                        <strong>
+
+                            <span id="currentXP">
+                                0
+                            </span>
+
+                            /
+
+                            <span id="nextXP">
+                                500
+                            </span>
+
+                            XP
+
+                        </strong>
+
+                    </div>
+
+                    <div class="xp-bar">
+
+                        <div
+                            class="xp-fill"
+                            id="xpFill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <strong id="completedLevels">
+                        0
+                    </strong>
+
+                    <span>
+                        Levels
+                    </span>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <strong id="completedMissions">
+                        0
+                    </strong>
+
+                    <span>
+                        Missions
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- MAP -->
+            <section class="life-map-section">
+
+                <div class="map-top">
+
+                    <div>
+
+                        <p>
+                            YOUR JOURNEY
+                        </p>
+
+                        <h2>
+                            The Map of My Life
+                        </h2>
+
+                    </div>
+
+                    <div class="map-legend">
+
+                        <span>
+                            <i class="legend-dot completed"></i>
+                            Completed
+                        </span>
+
+                        <span>
+                            <i class="legend-dot active"></i>
+                            Current
+                        </span>
+
+                        <span>
+                            <i class="legend-dot locked"></i>
+                            Locked
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="life-map"
+                    id="lifeMap">
+
+                    <div class="map-stars">
+
+                        <span>✦</span>
+                        <span>·</span>
+                        <span>✧</span>
+                        <span>✦</span>
+                        <span>·</span>
+                        <span>✧</span>
+                        <span>✦</span>
+                        <span>·</span>
+                        <span>✦</span>
+                        <span>✧</span>
+
+                    </div>
+
+                    <div
+                        class="map-path"
+                        id="mapPath">
+                    </div>
+
+                    <div
+                        class="levels-container"
+                        id="levelsContainer">
+                    </div>
+
+                    <div class="map-start">
+
+                        <div class="start-icon">
+                            🚀
+                        </div>
+
+                        <span>
+                            START OF YOUR STORY
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUOTE -->
+            <section class="daily-quote">
+
+                <div class="quote-symbol">
+                    ✦
+                </div>
+
+                <div>
+
+                    <p>
+                        TODAY'S REMINDER
+                    </p>
+
+                    <h3 id="dailyQuote">
+                        Your life is made of
+                        small moments.
+                    </h3>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACHIEVEMENTS -->
+            <section class="achievements">
+
+                <div class="achievement-heading">
+
+                    <p>
+                        MILESTONES
+                    </p>
+
+                    <h2>
+                        Achievements
+                    </h2>
+
+                </div>
+
+                <div
+                    class="achievement-grid"
+                    id="achievementGrid">
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =================================
+     LEVEL DETAILS MODAL
+================================= -->
+
+<div
+    class="level-modal"
+    id="levelModal">
+
+    <div class="level-box">
+
+        <button
+            class="modal-close"
+            id="levelClose">
+            ×
+        </button>
+
+        <div
+            class="level-icon-large"
+            id="modalLevelIcon">
+            🌱
+        </div>
+
+        <p
+            class="modal-label"
+            id="modalLevelNumber">
+            LEVEL 01
+        </p>
+
+        <h2 id="modalLevelTitle">
+            Beginning
+        </h2>
+
+        <p
+            class="modal-description"
+            id="modalLevelDescription">
+        </p>
+
+
+        <div class="level-actions">
+
+            <button
+                class="edit-level-btn"
+                id="editLevelButton">
+                ✏️ Edit Level
+            </button>
+
+            <button
+                class="delete-level-btn"
+                id="deleteLevelButton">
+                🗑️ Delete Level
+            </button>
+
+        </div>
+
+
+        <div class="modal-progress">
+
+            <div class="progress-header">
+
+                <span>
+                    MISSION PROGRESS
+                </span>
+
+                <strong id="modalProgressText">
+                    0 / 0
+                </strong>
+
+            </div>
+
+            <div class="mission-progress-bar">
+
+                <div
+                    id="modalProgressFill">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="mission-list"
+            id="missionList">
+        </div>
+
+
+        <button
+            class="add-mission-button"
+            id="addMissionButton">
+
+            + Add Mission
+
+        </button>
+
+
+        <button
+            class="complete-level-button"
+            id="completeLevelButton">
+
+            Complete Level
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     CREATE / EDIT LEVEL MODAL
+================================= -->
+
+<div
+    class="level-modal"
+    id="createModal">
+
+    <div class="level-box create-box">
+
+        <button
+            class="modal-close"
+            id="createClose">
+            ×
+        </button>
+
+        <p class="modal-label">
+            CREATE YOUR NEXT CHAPTER
+        </p>
+
+        <h2 id="formTitle">
+            New Level
+        </h2>
+
+
+        <div class="form-group">
+
+            <label>
+                Level Name
+            </label>
+
+            <input
+                type="text"
+                id="levelNameInput"
+                placeholder="Example: Become a Java Developer">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                id="levelDescriptionInput"
+                placeholder="What do you want to achieve?">
+            </textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Level Icon
+            </label>
+
+            <div class="emoji-options">
+
+                <button data-icon="🌱">🌱</button>
+                <button data-icon="⚡">⚡</button>
+                <button data-icon="🔥">🔥</button>
+                <button data-icon="💎">💎</button>
+                <button data-icon="🚀">🚀</button>
+                <button data-icon="🌙">🌙</button>
+                <button data-icon="🏆">🏆</button>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Missions
+            </label>
+
+            <div
+                class="mission-builder"
+                id="missionBuilder">
+            </div>
+
+            <button
+                class="builder-add-button"
+                id="builderAddMission">
+
+                + Add Mission
+
+            </button>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Level Completion Effect
+            </label>
+
+            <div class="effect-options">
+
+                <button
+                    class="effect-option selected"
+                    data-effect="confetti">
+
+                    🎉
+                    <span>Confetti</span>
+
+                </button>
+
+                <button
+                    class="effect-option"
+                    data-effect="hearts">
+
+                    ❤️
+                    <span>Hearts</span>
+
+                </button>
+
+                <button
+                    class="effect-option"
+                    data-effect="explosion">
+
+                    💥
+                    <span>Explosion</span>
+
+                </button>
+
+                <button
+                    class="effect-option"
+                    data-effect="stars">
+
+                    ✨
+                    <span>Stars</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="create-level-button"
+            id="saveLevelButton">
+
+            Create Level
+            <span>→</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     CONFIRM DELETE MODAL
+================================= -->
+
+<div
+    class="level-modal"
+    id="deleteModal">
+
+    <div class="confirm-box">
+
+        <div class="danger-icon">
+            🗑️
+        </div>
+
+        <h2>
+            Delete this level?
+        </h2>
+
+        <p>
+            This will permanently delete
+            the level and all of its missions.
+        </p>
+
+        <div class="confirm-actions">
+
+            <button
+                id="cancelDelete"
+                class="cancel-button">
+                Cancel
+            </button>
+
+            <button
+                id="confirmDelete"
+                class="confirm-delete-button">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     CELEBRATION
+================================= -->
+
+<div
+    class="celebration"
+    id="celebration">
+
+    <div class="celebration-content">
+
+        <div
+            class="celebration-burst"
+            id="celebrationBurst">
+            ✦
+        </div>
+
+        <p>
+            LEVEL COMPLETE
+        </p>
+
+        <h2 id="celebrationTitle">
+            You did it!
+        </h2>
+
+        <div class="celebration-xp">
+            +250 XP
+        </div>
+
+        <button id="celebrationClose">
+            Continue Journey →
+        </button>
+
+    </div>
+
+    <div
+        class="heart-container"
+        id="heartContainer">
+    </div>
+
+    <div
+        class="confetti-container"
+        id="confettiContainer">
+    </div>
+
+</div>
+
+
+<script src="map.js"></script>
+
+</body>
+
+</html>

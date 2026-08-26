@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ECHO | Login</title>
+
+    <link rel="stylesheet" href="./login.css">
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <!-- LEFT SIDE -->
+    <section class="login-visual">
+
+        <div class="visual-overlay">
+
+            <div class="logo">
+                ECHO<span>.</span>
+            </div>
+
+            <div class="quote">
+
+                <p class="small-text">
+                    WELCOME BACK
+                </p>
+
+                <h1>
+                    Your story
+                    <br>
+                    is waiting.
+                </h1>
+
+                <p>
+                    Come back to your memories,
+                    continue your journey,
+                    and talk to your personal companion.
+                </p>
+
+            </div>
+
+            <div class="visual-footer">
+                Your memories. Your space. Your ECHO.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE -->
+    <section class="login-section">
+
+        <div class="login-container">
+
+            <div class="mobile-logo">
+                ECHO<span>.</span>
+            </div>
+
+            <p class="welcome">
+                WELCOME BACK
+            </p>
+
+            <h2>
+                Sign in to ECHO
+            </h2>
+
+            <p class="description">
+                Continue your personal journey.
+            </p>
+
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+
+                <!-- EMAIL -->
+                <div class="input-box">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="input-box">
+
+                    <div class="password-label">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <a href="#">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                    <div class="password-input">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REMEMBER -->
+                <div class="remember">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                        >
+
+                        <span>
+                            Remember me
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- ERROR / SUCCESS -->
+                <div id="message"></div>
+
+
+                <!-- LOGIN BUTTON -->
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    <span>Login to ECHO</span>
+                    <strong>→</strong>
+                </button>
+
+            </form>
+
+
+            <!-- REGISTER -->
+            <div class="register">
+
+                <span>
+                    Don't have an account?
+                </span>
+
+                <a href="./register.html">
+                    Create your space
+                </a>
+
+            </div>
+
+
+            <!-- PRIVACY -->
+            <p class="privacy">
+                🔒 Your personal space is private.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="./login.js"></script>
+
+</body>
+
+</html>

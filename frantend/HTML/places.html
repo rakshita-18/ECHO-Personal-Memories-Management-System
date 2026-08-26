@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ECHO | Places</title>
+
+    <link
+        rel="stylesheet"
+        href="./places.css">
+
+</head>
+
+
+<body>
+
+<div class="app">
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+    <aside class="sidebar">
+        <div class="logo">
+            ECHO<span>.</span>
+        </div>
+        <div class="profile">
+            <div
+                class="profile-image"
+                id="profileInitial"
+            >
+                ?
+            </div>
+            <div class="profile-info">
+
+                <h4 id="userName">
+                    User
+                </h4>
+
+                <span>
+                    My personal space
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <p class="nav-title">
+                MAIN
+            </p>
+
+
+            <a
+                href="home.html"
+                class="nav-item"
+            >
+                <span>⌂</span>
+                Home
+            </a>
+
+
+            <a
+                href="journal.html"
+                class="nav-item"
+            >
+                <span>📔</span>
+                Journal
+            </a>
+
+
+            <a
+                href="memories.html"
+                class="nav-item"
+            >
+                <span>📸</span>
+                Memories
+            </a>
+
+
+            <a
+                href="./memories.html "
+                class="nav-item"
+            >
+                <span>🎙</span>
+                Voice
+            </a>
+
+
+            <a
+                href="memories.html"
+                class="nav-item"
+            >
+                <span>🎥</span>
+                Videos
+            </a>
+
+
+            <p class="nav-title second-title">
+                ORGANIZE
+            </p>
+
+
+            <a
+                href="planner.html"
+                class="nav-item"
+            >
+                <span>✓</span>
+                Planner
+            </a>
+
+
+            <a
+                href="places.html"
+                class="nav-item active"
+            >
+                <span>📍</span>
+                Places
+            </a>
+
+
+            <a
+                href="./bookes.html"
+                class="nav-item"
+            >
+                <span>📚</span>
+                Books
+            </a>
+
+
+            <a
+                href="./map.html"
+                class="nav-item"
+            >
+                <span>🗺</span>
+                Map
+            </a>
+
+
+            <div class="ai-menu">
+
+                <div class="ai-symbol">
+                    ✦
+                </div>
+
+                <div>
+
+                    <strong>
+                        AI Friend
+                    </strong>
+
+                    <small>
+                        Talk to ECHO
+                    </small>
+
+                </div>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </div>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="bottom-link">
+                ⚙ <span>Settings</span>
+            </a>
+
+            <a href="#" class="bottom-link">
+                ? <span>Help</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =================================
+         MAIN
+    ================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="mobile-logo">
+                ECHO<span>.</span>
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button class="icon-button">
+                    🔔
+                </button>
+
+
+                <button
+                    class="user-button"
+                    id="topUserInitial"
+                >
+                    ?
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================
+             PAGE
+        ================================== -->
+
+        <div class="places-page">
+
+
+            <!-- HEADER -->
+
+            <section class="places-header">
+
+                <div>
+
+                    <p class="section-label">
+                        PLACES THAT BECAME MEMORIES
+                    </p>
+
+                    <h1>
+                        Places
+                    </h1>
+
+                    <p>
+                        Keep track of the places,
+                        cafés and little corners
+                        you've discovered.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="add-place-btn"
+                    id="addPlaceButton"
+                >
+                    <span>+</span>
+                    Add Place
+                </button>
+
+            </section>
+
+
+
+            <!-- SEARCH -->
+
+            <section class="places-tools">
+
+                <div class="search-box">
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search places..."
+                    >
+
+                </div>
+
+
+                <select id="categoryFilter">
+
+                    <option value="all">
+                        All Places
+                    </option>
+
+                    <option value="cafe">
+                        ☕ Cafés
+                    </option>
+
+                    <option value="restaurant">
+                        🍽 Restaurants
+                    </option>
+
+                    <option value="tourist">
+                        🌄 Tourist Places
+                    </option>
+
+                    <option value="temple">
+                        🛕 Temples
+                    </option>
+
+                    <option value="shopping">
+                        🛍 Shopping
+                    </option>
+
+                    <option value="college">
+                        🎓 College
+                    </option>
+
+                    <option value="other">
+                        📍 Other
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    class="favorite-filter"
+                    id="favoriteFilter"
+                >
+                    ⭐ Favorites
+                </button>
+
+            </section>
+
+
+
+            <!-- COUNT -->
+
+            <div class="place-count">
+
+                <span id="placeCount">
+                    0 places
+                </span>
+
+            </div>
+
+
+
+            <!-- ALBUM GRID -->
+
+            <section
+                class="places-grid"
+                id="placesGrid"
+            >
+            </section>
+
+
+
+            <!-- EMPTY -->
+
+            <section
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <div class="empty-icon">
+                    📍
+                </div>
+
+                <h2>
+                    Start your place collection.
+                </h2>
+
+                <p>
+                    Save your first café,
+                    restaurant or special place.
+                </p>
+
+                <button
+                    type="button"
+                    id="emptyAddButton"
+                >
+                    Add your first place
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<!-- =================================
+     ADD PLACE MODAL
+================================== -->
+
+<div
+    class="modal"
+    id="placeModal"
+>
+
+    <div class="place-editor">
+
+
+        <!-- HEADER -->
+
+        <div class="editor-header">
+
+            <div>
+
+                <p>
+                    SAVE A PLACE
+                </p>
+
+                <h2>
+                    Add Place
+                </h2>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="close-button"
+                id="closePlaceButton"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+
+        <!-- PLACE NAME -->
+
+        <div class="editor-input">
+
+            <label>
+                Place Name
+            </label>
+
+            <input
+                type="text"
+                id="placeName"
+                placeholder="Example: Third Wave Coffee"
+            >
+
+        </div>
+
+
+
+        <!-- CATEGORY -->
+
+        <div class="editor-input">
+
+            <label>
+                Category
+            </label>
+
+            <select id="placeCategory">
+
+                <option value="cafe">
+                    ☕ Café
+                </option>
+
+                <option value="restaurant">
+                    🍽 Restaurant
+                </option>
+
+                <option value="tourist">
+                    🌄 Tourist Place
+                </option>
+
+                <option value="temple">
+                    🛕 Temple
+                </option>
+
+                <option value="shopping">
+                    🛍 Shopping
+                </option>
+
+                <option value="college">
+                    🎓 College
+                </option>
+
+                <option value="other">
+                    📍 Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- LOCATION -->
+
+        <div class="editor-input">
+
+            <label>
+                Location
+            </label>
+
+            <input
+                type="text"
+                id="placeLocation"
+                placeholder="Example: Wakad, Pune"
+            >
+
+        </div>
+
+
+
+        <!-- DATE -->
+
+        <div class="editor-input">
+
+            <label>
+                Date Visited
+            </label>
+
+            <input
+                type="date"
+                id="placeDate"
+            >
+
+        </div>
+
+
+
+        <!-- RATING -->
+
+        <div class="editor-input">
+
+            <label>
+                Your Rating
+            </label>
+
+
+            <div
+                class="rating-selector"
+                id="ratingSelector"
+            >
+
+                <button
+                    type="button"
+                    data-rating="1"
+                >
+                    ★
+                </button>
+
+                <button
+                    type="button"
+                    data-rating="2"
+                >
+                    ★
+                </button>
+
+                <button
+                    type="button"
+                    data-rating="3"
+                >
+                    ★
+                </button>
+
+                <button
+                    type="button"
+                    data-rating="4"
+                >
+                    ★
+                </button>
+
+                <button
+                    type="button"
+                    data-rating="5"
+                >
+                    ★
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PHOTOS -->
+
+        <div class="editor-input">
+
+            <label>
+                Photos
+            </label>
+
+
+            <label
+                class="photo-upload"
+                for="placePhotos"
+            >
+
+                <div class="upload-icon">
+                    📸
+                </div>
+
+                <strong>
+                    Add multiple photos
+                </strong>
+
+                <span>
+                    Choose several photos
+                    to create your album
+                </span>
+
+                <input
+                    type="file"
+                    id="placePhotos"
+                    accept="image/*"
+                    multiple
+                    hidden
+                >
+
+            </label>
+
+
+            <!-- PREVIEW -->
+
+            <div
+                class="photo-preview-grid"
+                id="photoPreviewGrid"
+            >
+            </div>
+
+        </div>
+
+
+
+        <!-- NOTES -->
+
+        <div class="editor-input">
+
+            <label>
+                Your Note
+            </label>
+
+            <textarea
+                id="placeNote"
+                placeholder="What do you remember about this place?"
+            ></textarea>
+
+        </div>
+
+
+
+        <!-- FAVORITE -->
+
+        <div class="favorite-option">
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    id="placeFavorite"
+                >
+
+                <span>
+                    ⭐ Add to favorites
+                </span>
+
+            </label>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <div class="editor-footer">
+
+            <button
+                type="button"
+                class="cancel-btn"
+                id="cancelPlaceButton"
+            >
+                Cancel
+            </button>
+
+
+            <button
+                type="button"
+                class="save-place-btn"
+                id="savePlaceButton"
+            >
+                Save Place
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================
+     GALLERY MODAL
+================================== -->
+
+<div
+    class="gallery-modal"
+    id="galleryModal"
+>
+
+    <button
+        type="button"
+        class="gallery-close"
+        id="galleryClose"
+    >
+        ×
+    </button>
+
+
+    <button
+        type="button"
+        class="gallery-arrow gallery-prev"
+        id="galleryPrev"
+    >
+        ‹
+    </button>
+
+
+    <div class="gallery-content">
+
+        <img
+            id="galleryImage"
+            src=""
+            alt="Place photo"
+        >
+
+        <div
+            class="gallery-caption"
+            id="galleryCaption"
+        >
+        </div>
+
+    </div>
+
+
+    <button
+        type="button"
+        class="gallery-arrow gallery-next"
+        id="galleryNext"
+    >
+        ›
+    </button>
+
+</div>
+<!-- =================================
+     PLACE DETAILS MODAL
+================================== -->
+
+<div
+    class="details-modal"
+    id="detailsModal"
+>
+
+    <div class="details-box">
+
+        <button
+            type="button"
+            class="details-close"
+            id="detailsClose"
+        >
+            ×
+        </button>
+
+
+        <!-- TITLE -->
+
+        <div class="details-header">
+
+            <p>
+                YOUR MEMORY
+            </p>
+
+            <h2 id="detailsName">
+                Place Name
+            </h2>
+
+            <span id="detailsLocation">
+                📍 Location
+            </span>
+
+        </div>
+
+
+        <!-- PHOTO ALBUM -->
+
+        <div
+            class="details-album"
+            id="detailsAlbum"
+        >
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="details-information">
+
+            <div class="detail-item">
+
+                <span>
+                    Category
+                </span>
+
+                <strong id="detailsCategory">
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>
+                    Rating
+                </span>
+
+                <strong id="detailsRating">
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>
+                    Visited
+                </span>
+
+                <strong id="detailsDate">
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- NOTE -->
+
+        <div class="details-note">
+
+            <span>
+                Your Note
+            </span>
+
+            <p id="detailsNote">
+            </p>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="details-actions">
+
+            <button
+                type="button"
+                class="download-btn"
+                id="downloadPhotosButton"
+            >
+                ⬇ Download Photos
+            </button>
+
+
+            <button
+                type="button"
+                class="edit-place-btn"
+                id="editPlaceButton"
+            >
+                ✏️ Edit Place
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="places.js"></script>
+
+</body>
+
+</html>

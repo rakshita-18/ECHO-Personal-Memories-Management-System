@@ -1,0 +1,1035 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #dfe2e0;
+    color: #ffffff;
+
+    /* NO PAGE SCROLL */
+    overflow: hidden;
+}
+
+
+/* =========================================
+   MAIN LANDING CONTAINER
+========================================= */
+
+.landing-page {
+    position: relative;
+
+    width: 94vw;
+    max-width: 1450px;
+
+    /* FIXED TO VIEWPORT */
+    height: 92vh;
+
+    margin: 4vh auto;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    /*
+       IMPORTANT:
+       Removed .jpg.jpg
+    */
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.42),
+            rgba(0, 0, 0, 0.18)
+        ),
+        url("https://i.pinimg.com/736x/e8/3a/8a/e83a8ad9d07191f88492906d4516ef29.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+
+    height: 70px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 42px;
+
+    position: relative;
+    z-index: 20;
+}
+
+
+/* LOGO */
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #b9c8b2;
+}
+
+
+/* NAVIGATION */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nav-links a {
+    text-decoration: none;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+
+/* NAV ACTIONS */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+/* SEARCH */
+
+.search-btn {
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+
+    transition: 0.3s;
+}
+
+.search-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* LOGIN */
+
+.login-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    color: #222;
+    padding: 9px 19px;
+    border-radius: 30px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.login-btn:hover {
+    background: #ffffff;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+
+    /*
+       Takes remaining available space
+       instead of forcing height
+    */
+
+    flex: 1;
+
+    min-height: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    position: relative;
+
+    padding: 30px 80px;
+}
+
+
+/* HERO CONTENT */
+
+.hero-content {
+
+    width: 600px;
+
+    max-width: 58%;
+
+    position: relative;
+    z-index: 5;
+}
+
+
+/* SMALL HEADING */
+
+.small-heading {
+
+    font-size: 10px;
+
+    letter-spacing: 7px;
+
+    font-weight: 600;
+
+    margin-bottom: 14px;
+
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* MAIN HEADING */
+
+.hero h1 {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(50px, 5.8vw, 82px);
+
+    line-height: 0.92;
+
+    font-weight: 500;
+
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #d8e1d5;
+}
+
+
+/* DESCRIPTION */
+
+.hero-description {
+
+    width: 460px;
+
+    max-width: 100%;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    margin-bottom: 24px;
+}
+
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.hero-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.primary-btn,
+.secondary-btn {
+
+    text-decoration: none;
+
+    padding: 11px 20px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    transition: 0.3s;
+}
+
+
+/* PRIMARY */
+
+.primary-btn {
+
+    background: #ffffff;
+
+    color: #222;
+
+    font-weight: 600;
+}
+
+.primary-btn span {
+    margin-left: 8px;
+}
+
+.primary-btn:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+/* SECONDARY */
+
+.secondary-btn {
+
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    background: rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(8px);
+}
+
+.secondary-btn:hover {
+
+    background:
+        rgba(255, 255, 255, 0.18);
+}
+
+
+/* =========================================
+   ECHO AI CARD
+========================================= */
+
+.echo-card {
+
+    position: absolute;
+
+    right: 70px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 17px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.2);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.2);
+
+    z-index: 5;
+}
+
+
+/* ECHO ICON */
+
+.echo-icon {
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.18);
+
+    font-size: 18px;
+}
+
+
+/* ECHO TITLE */
+
+.echo-title {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+/* ECHO DESCRIPTION */
+
+.echo-text {
+
+    font-size: 10px;
+
+    color:
+        rgba(255, 255, 255, 0.7);
+
+    margin-top: 3px;
+}
+
+
+/* =========================================
+   FEATURE SECTION
+========================================= */
+
+.feature-section {
+
+    /*
+       FIXED HEIGHT
+       So it cannot push the page down
+    */
+
+    height: 170px;
+
+    flex-shrink: 0;
+
+    padding: 0 42px 18px;
+}
+
+
+/* SECTION TITLE */
+
+.section-title {
+
+    margin-bottom: 9px;
+}
+
+.section-title span {
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    color:
+        rgba(255, 255, 255, 0.65);
+}
+
+.section-title h2 {
+
+    font-family:
+        "Playfair Display", serif;
+
+    font-size: 20px;
+
+    font-weight: 500;
+
+    margin-top: 3px;
+}
+
+
+/* =========================================
+   FEATURE CARDS
+========================================= */
+
+.feature-cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 12px;
+}
+
+
+/* CARD */
+
+.feature-card {
+
+    height: 110px;
+
+    position: relative;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    background-size: cover;
+
+    background-position: center;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   CARD IMAGES
+========================================= */
+
+/*
+   IMPORTANT:
+   Your old URLs had .jpg.jpg
+
+   I corrected them.
+*/
+
+
+.card-journal {
+
+    background-image:
+        url("https://i.pinimg.com/736x/30/63/50/306350ab87eb64637190db9a6f68d725.jpg");
+}
+
+
+.card-memories {
+
+    background-image:
+        url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=700&q=80");
+}
+
+
+.card-places {
+
+    background-image:
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80");
+}
+
+
+.card-books {
+
+    background-image:
+        url("https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=700&q=80");
+}
+
+
+.card-planner {
+
+    background-image:
+        url("https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=80");
+}
+
+
+/* =========================================
+   CARD OVERLAY
+========================================= */
+
+.card-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.88),
+            rgba(0, 0, 0, 0.05)
+        );
+}
+
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.card-content {
+
+    position: absolute;
+
+    bottom: 10px;
+
+    left: 13px;
+
+    right: 13px;
+
+    z-index: 2;
+}
+
+
+.card-icon {
+
+    font-size: 15px;
+
+    display: block;
+
+    margin-bottom: 4px;
+}
+
+
+.card-content h3 {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 2px;
+}
+
+
+.card-content p {
+
+    font-size: 9px;
+
+    line-height: 1.3;
+
+    color:
+        rgba(255, 255, 255, 0.7);
+}
+
+
+/* =========================================
+   BOTTOM MESSAGE
+========================================= */
+
+.bottom-message {
+
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color:
+        rgba(255, 255, 255, 0.5);
+
+    font-family:
+        "Playfair Display", serif;
+
+    font-size: 10px;
+
+    font-style: italic;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 0 25px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .hero {
+        padding: 25px 45px;
+    }
+
+    .hero-content {
+        max-width: 55%;
+    }
+
+    .echo-card {
+        right: 35px;
+    }
+
+    .feature-section {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .feature-cards {
+        gap: 8px;
+    }
+
+    .feature-card {
+        height: 105px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    /*
+       Entire application still fits
+       inside viewport
+    */
+
+    body {
+        overflow: hidden;
+    }
+
+    .landing-page {
+
+        width: 96vw;
+
+        height: 96vh;
+
+        margin: 2vh auto;
+
+        border-radius: 10px;
+    }
+
+
+    /* NAVBAR */
+
+    .navbar {
+
+        height: 60px;
+
+        padding: 0 18px;
+    }
+
+
+    .nav-links {
+        display: none;
+    }
+
+
+    .login-btn {
+        padding: 8px 15px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        flex: 1;
+
+        min-height: 0;
+
+        padding:
+            25px 22px;
+
+        align-items: flex-start;
+    }
+
+
+    .hero-content {
+
+        width: 100%;
+
+        max-width: 100%;
+    }
+
+
+    .small-heading {
+
+        font-size: 8px;
+
+        letter-spacing: 3px;
+
+        margin-bottom: 12px;
+    }
+
+
+    .hero h1 {
+
+        font-size:
+            clamp(40px, 11vw, 55px);
+
+        margin-bottom: 17px;
+    }
+
+
+    .hero-description {
+
+        width: 90%;
+
+        font-size: 11px;
+
+        line-height: 1.5;
+
+        margin-bottom: 18px;
+    }
+
+
+    .hero-buttons {
+
+        gap: 8px;
+    }
+
+
+    .primary-btn,
+    .secondary-btn {
+
+        padding:
+            9px 15px;
+
+        font-size: 10px;
+    }
+
+
+    /* ECHO CARD */
+
+    .echo-card {
+
+        left: 22px;
+
+        right: auto;
+
+        top: auto;
+
+        bottom: 18px;
+
+        transform: none;
+
+        padding: 9px 12px;
+    }
+
+
+    .echo-icon {
+
+        width: 32px;
+        height: 32px;
+
+        font-size: 15px;
+    }
+
+
+    .echo-title {
+        font-size: 9px;
+    }
+
+
+    .echo-text {
+        font-size: 8px;
+    }
+
+
+    /* FEATURE */
+
+    .feature-section {
+
+        height: 155px;
+
+        padding:
+            0 15px 12px;
+    }
+
+
+    .section-title {
+
+        margin-bottom: 7px;
+    }
+
+
+    .section-title span {
+
+        font-size: 7px;
+
+        letter-spacing: 2px;
+    }
+
+
+    .section-title h2 {
+
+        font-size: 17px;
+    }
+
+
+    /* CARDS */
+
+    .feature-cards {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 6px;
+    }
+
+
+    .feature-card {
+
+        height: 85px;
+
+        border-radius: 7px;
+    }
+
+
+    /*
+       Hide 2 cards on small screens
+       so nothing goes outside viewport
+    */
+
+    .card-books,
+    .card-planner {
+
+        display: none;
+    }
+
+
+    .card-content {
+
+        bottom: 7px;
+
+        left: 8px;
+
+        right: 8px;
+    }
+
+
+    .card-icon {
+
+        font-size: 12px;
+
+        margin-bottom: 2px;
+    }
+
+
+    .card-content h3 {
+
+        font-size: 10px;
+    }
+
+
+    .card-content p {
+
+        display: none;
+    }
+
+
+    /* BOTTOM */
+
+    .bottom-message {
+
+        height: 25px;
+
+        font-size: 8px;
+    }
+}
+
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 430px) {
+
+    .landing-page {
+
+        width: 97vw;
+
+        height: 96vh;
+    }
+
+
+    .hero {
+
+        padding:
+            20px 18px;
+    }
+
+
+    .hero h1 {
+
+        font-size: 38px;
+    }
+
+
+    .hero-description {
+
+        width: 95%;
+
+        font-size: 10px;
+    }
+
+
+    .feature-section {
+
+        height: 140px;
+    }
+
+
+    .feature-card {
+
+        height: 75px;
+    }
+
+
+    .echo-card {
+
+        bottom: 12px;
+    }
+
+
+    .login-btn {
+
+        display: none;
+    }
+}

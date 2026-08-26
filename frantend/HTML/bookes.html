@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ECHO | Books</title>
+
+    <link
+        rel="stylesheet"
+        href="./bookes.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            ECHO<span>.</span>
+        </div>
+
+        <div class="profile">
+
+            <div
+                class="profile-image"
+                id="profileInitial"
+            >
+                ?
+            </div>
+
+            <div class="profile-info">
+
+                <h4 id="userName">
+                    User
+                </h4>
+
+                <span>
+                    My personal space
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <p class="nav-title">
+                MAIN
+            </p>
+
+            <a
+                href="home.html"
+                class="nav-item"
+            >
+                <span>⌂</span>
+                Home
+            </a>
+
+            <a
+                href="journal.html"
+                class="nav-item"
+            >
+                <span>📔</span>
+                Journal
+            </a>
+
+            <a
+                href="memories.html"
+                class="nav-item"
+            >
+                <span>📸</span>
+                Memories
+            </a>
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+                <span>🎙</span>
+                Voice
+            </a>
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+                <span>🎥</span>
+                Videos
+            </a>
+
+
+            <p class="nav-title second-title">
+                ORGANIZE
+            </p>
+
+            <a
+                href="planner.html"
+                class="nav-item"
+            >
+                <span>✓</span>
+                Planner
+            </a>
+
+            <a
+                href="places.html"
+                class="nav-item"
+            >
+                <span>📍</span>
+                Places
+            </a>
+
+            <a
+                href="books.html"
+                class="nav-item active"
+            >
+                <span>📚</span>
+                Books
+            </a>
+
+            <a
+                href="map.html"
+                class="nav-item"
+            >
+                <span>🗺</span>
+                Map
+            </a>
+
+
+            <div class="ai-menu">
+
+                <div class="ai-symbol">
+                    ✦
+                </div>
+
+                <div>
+
+                    <strong>
+                        AI Friend
+                    </strong>
+
+                    <small>
+                        Talk to ECHO
+                    </small>
+
+                </div>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </div>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a
+                href="#"
+                class="bottom-link"
+            >
+                ⚙ <span>Settings</span>
+            </a>
+
+            <a
+                href="#"
+                class="bottom-link"
+            >
+                ? <span>Help</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="mobile-logo">
+                ECHO<span>.</span>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button
+                    class="icon-button"
+                >
+                    🔔
+                </button>
+
+                <button
+                    class="user-button"
+                    id="topUserInitial"
+                >
+                    ?
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <div class="books-page">
+
+            <!-- HEADER -->
+
+            <section class="books-header">
+
+                <div>
+
+                    <p class="section-label">
+                        STORIES I CARRY WITH ME
+                    </p>
+
+                    <h1>
+                        Books
+                    </h1>
+
+                    <p>
+                        Keep track of the books
+                        you've read, loved and
+                        want to remember.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="add-book-btn"
+                    id="addBookButton"
+                >
+                    <span>+</span>
+                    Add Book
+                </button>
+
+            </section>
+
+
+            <!-- TOOLS -->
+
+            <section class="books-tools">
+
+                <div class="search-box">
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search books, authors..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Books
+                    </option>
+
+                    <option value="reading">
+                        📖 Currently Reading
+                    </option>
+
+                    <option value="finished">
+                        ✅ Finished
+                    </option>
+
+                    <option value="want">
+                        📌 Want to Read
+                    </option>
+
+                    <option value="dropped">
+                        ⏸ Dropped
+                    </option>
+
+                </select>
+
+
+                <select id="genreFilter">
+
+                    <option value="all">
+                        All Genres
+                    </option>
+
+                    <option value="fiction">
+                        Fiction
+                    </option>
+
+                    <option value="self-help">
+                        Self Help
+                    </option>
+
+                    <option value="biography">
+                        Biography
+                    </option>
+
+                    <option value="romance">
+                        Romance
+                    </option>
+
+                    <option value="fantasy">
+                        Fantasy
+                    </option>
+
+                    <option value="business">
+                        Business
+                    </option>
+
+                    <option value="technology">
+                        Technology
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    class="favorite-filter"
+                    id="favoriteFilter"
+                >
+                    ⭐ Favorites
+                </button>
+
+            </section>
+
+
+            <!-- BOOK COUNT -->
+
+            <div class="book-count">
+
+                <span id="bookCount">
+                    0 books
+                </span>
+
+            </div>
+
+
+            <!-- CURRENTLY READING -->
+
+            <section
+                class="book-section"
+                id="readingSection"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p>
+                            CURRENTLY READING
+                        </p>
+
+                        <h2>
+                            Books on my table
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="books-grid"
+                    id="readingGrid"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- FINISHED -->
+
+            <section
+                class="book-section"
+                id="finishedSection"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p>
+                            FINISHED
+                        </p>
+
+                        <h2>
+                            Stories I've completed
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="books-grid"
+                    id="finishedGrid"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- WANT TO READ -->
+
+            <section
+                class="book-section"
+                id="wantSection"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p>
+                            WANT TO READ
+                        </p>
+
+                        <h2>
+                            Books waiting for me
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="books-grid"
+                    id="wantGrid"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- DROPPED -->
+
+            <section
+                class="book-section"
+                id="droppedSection"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p>
+                            DROPPED
+                        </p>
+
+                        <h2>
+                            Maybe another time
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="books-grid"
+                    id="droppedGrid"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- EMPTY -->
+
+            <section
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <div class="empty-icon">
+                    📚
+                </div>
+
+                <h2>
+                    Start your reading journey.
+                </h2>
+
+                <p>
+                    Add the first book you want
+                    ECHO to remember.
+                </p>
+
+                <button
+                    type="button"
+                    id="emptyAddButton"
+                >
+                    Add your first book
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =================================
+     ADD / EDIT BOOK MODAL
+================================== -->
+
+<div
+    class="modal"
+    id="bookModal"
+>
+
+    <div class="book-editor">
+
+        <div class="editor-header">
+
+            <div>
+
+                <p>
+                    SAVE A BOOK
+                </p>
+
+                <h2>
+                    Add Book
+                </h2>
+
+            </div>
+
+            <button
+                type="button"
+                class="close-button"
+                id="closeBookButton"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- COVER -->
+
+        <div class="editor-input">
+
+            <label>
+                Book Cover
+            </label>
+
+            <label
+                class="cover-upload"
+                for="bookCover"
+            >
+
+                <div
+                    class="cover-preview"
+                    id="coverPreview"
+                >
+                    📚
+                </div>
+
+                <div>
+
+                    <strong>
+                        Add book cover
+                    </strong>
+
+                    <span>
+                        JPG, PNG or WEBP
+                    </span>
+
+                </div>
+
+                <input
+                    type="file"
+                    id="bookCover"
+                    accept="image/*"
+                    hidden
+                >
+
+            </label>
+
+        </div>
+
+
+        <!-- TITLE -->
+
+        <div class="editor-input">
+
+            <label>
+                Book Title
+            </label>
+
+            <input
+                type="text"
+                id="bookTitle"
+                placeholder="Example: Atomic Habits"
+            >
+
+        </div>
+
+
+        <!-- AUTHOR -->
+
+        <div class="editor-input">
+
+            <label>
+                Author
+            </label>
+
+            <input
+                type="text"
+                id="bookAuthor"
+                placeholder="Example: James Clear"
+            >
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="editor-input">
+
+            <label>
+                Reading Status
+            </label>
+
+            <select id="bookStatus">
+
+                <option value="reading">
+                    📖 Currently Reading
+                </option>
+
+                <option value="finished">
+                    ✅ Finished
+                </option>
+
+                <option value="want">
+                    📌 Want to Read
+                </option>
+
+                <option value="dropped">
+                    ⏸ Dropped
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- GENRE -->
+
+        <div class="editor-input">
+
+            <label>
+                Genre
+            </label>
+
+            <select id="bookGenre">
+
+                <option value="fiction">
+                    Fiction
+                </option>
+
+                <option value="self-help">
+                    Self Help
+                </option>
+
+                <option value="biography">
+                    Biography
+                </option>
+
+                <option value="romance">
+                    Romance
+                </option>
+
+                <option value="fantasy">
+                    Fantasy
+                </option>
+
+                <option value="business">
+                    Business
+                </option>
+
+                <option value="technology">
+                    Technology
+                </option>
+
+                <option value="other">
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- RATING -->
+
+        <div class="editor-input">
+
+            <label>
+                Your Rating
+            </label>
+
+            <div
+                class="rating-selector"
+                id="ratingSelector"
+            >
+
+                <button
+                    type="button"
+                    data-rating="1"
+                >
+                    ★
+                </button>
+
+                <button
+                    type="button"
+                    data-rating="2"
+                >
+                    ★
+                </button>
+
+                <button
+                    type="button"
+                    data-rating="3"
+                >
+                    ★
+                </button>
+
+                <button
+                    type="button"
+                    data-rating="4"
+                >
+                    ★
+                </button>
+
+                <button
+                    type="button"
+                    data-rating="5"
+                >
+                    ★
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- DATES -->
+
+        <div class="date-row">
+
+            <div class="editor-input">
+
+                <label>
+                    Started
+                </label>
+
+                <input
+                    type="date"
+                    id="startedDate"
+                >
+
+            </div>
+
+
+            <div class="editor-input">
+
+                <label>
+                    Finished
+                </label>
+
+                <input
+                    type="date"
+                    id="finishedDate"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- NOTES -->
+
+        <div class="editor-input">
+
+            <label>
+                My Thoughts
+            </label>
+
+            <textarea
+                id="bookNotes"
+                placeholder="What did you think about this book?"
+            ></textarea>
+
+        </div>
+
+
+        <!-- QUOTES -->
+
+        <div class="editor-input">
+
+            <label>
+                Favorite Quotes
+            </label>
+
+            <textarea
+                id="bookQuotes"
+                placeholder="Write quotes you want to remember..."
+            ></textarea>
+
+        </div>
+
+
+        <!-- FAVORITE -->
+
+        <div class="favorite-option">
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    id="bookFavorite"
+                >
+
+                <span>
+                    ⭐ Add to favorites
+                </span>
+
+            </label>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="editor-footer">
+
+            <button
+                type="button"
+                class="cancel-btn"
+                id="cancelBookButton"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="save-book-btn"
+                id="saveBookButton"
+            >
+                Save Book
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     BOOK DETAILS MODAL
+================================== -->
+
+<div
+    class="details-modal"
+    id="detailsModal"
+>
+
+    <div class="details-box">
+
+        <button
+            type="button"
+            class="details-close"
+            id="detailsClose"
+        >
+            ×
+        </button>
+
+
+        <div class="details-top">
+
+            <img
+                id="detailsCover"
+                src=""
+                alt="Book cover"
+            >
+
+
+            <div class="details-main">
+
+                <p>
+                    BOOK MEMORY
+                </p>
+
+                <h2 id="detailsTitle">
+                    Book
+                </h2>
+
+                <span id="detailsAuthor">
+                    Author
+                </span>
+
+                <div
+                    class="details-rating"
+                    id="detailsRating"
+                >
+                </div>
+
+                <div
+                    class="details-status"
+                    id="detailsStatus"
+                >
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="details-information">
+
+            <div class="detail-item">
+
+                <span>
+                    Genre
+                </span>
+
+                <strong id="detailsGenre">
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>
+                    Started
+                </span>
+
+                <strong id="detailsStarted">
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>
+                    Finished
+                </span>
+
+                <strong id="detailsFinished">
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="details-note">
+
+            <span>
+                MY THOUGHTS
+            </span>
+
+            <p id="detailsNotes">
+            </p>
+
+        </div>
+
+
+        <div class="details-note">
+
+            <span>
+                FAVORITE QUOTES
+            </span>
+
+            <p id="detailsQuotes">
+            </p>
+
+        </div>
+
+
+        <div class="details-actions">
+
+            <button
+                type="button"
+                class="download-cover-btn"
+                id="downloadCoverButton"
+            >
+                ⬇ Download Cover
+            </button>
+
+            <button
+                type="button"
+                class="edit-book-btn"
+                id="editBookButton"
+            >
+                ✏️ Edit Book
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="./bookes.js"></script>
+
+</body>
+
+</html>

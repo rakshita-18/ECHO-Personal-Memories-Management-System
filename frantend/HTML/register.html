@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ECHO | Create Account</title>
+
+    <link rel="stylesheet" href="./register.css">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <!-- Left Side -->
+    <div class="auth-image">
+
+        <div class="image-overlay">
+
+            <div class="echo-logo">
+                ECHO<span>.</span>
+            </div>
+
+            <div class="image-content">
+
+                <p>YOUR LIFE. YOUR STORY.</p>
+
+                <h1>
+                    Create a space
+                    <br>
+                    that remembers.
+                </h1>
+
+                <span>
+                    Your memories, thoughts, plans and moments —
+                    all in one private place.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Right Side -->
+    <div class="auth-form-container">
+
+        <div class="auth-form">
+
+            <div class="mobile-logo">
+                ECHO<span>.</span>
+            </div>
+
+            <p class="form-label">
+                WELCOME TO ECHO
+            </p>
+
+            <h2>
+                Create your account
+            </h2>
+
+            <p class="form-description">
+                Start creating your personal space.
+            </p>
+
+
+            <!-- Profile -->
+            <div class="profile-upload">
+
+                <div class="profile-preview" id="profilePreview">
+                    ?
+                </div>
+
+                <label for="profileImage">
+                    Choose profile photo
+                </label>
+
+                <input
+                    type="file"
+                    id="profileImage"
+                    accept="image/*"
+                >
+
+            </div>
+
+
+            <!-- Name -->
+            <div class="input-group">
+
+                <label for="name">
+                    Your name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                >
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="input-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                >
+
+            </div>
+
+
+            <!-- Password -->
+            <div class="input-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                >
+
+            </div>
+
+
+            <p id="message"></p>
+
+
+            <button
+                class="auth-button"
+                onclick="registerUser()"
+            >
+                Create Account
+                <span>→</span>
+            </button>
+
+
+            <p class="switch-page">
+
+                Already have an account?
+
+                <a href="./login.html">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="./register.js"></script>
+
+</body>
+</html>

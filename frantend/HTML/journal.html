@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ECHO | Journal</title>
+
+    <link
+        rel="stylesheet"
+        href="./journal.css"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Playfair+Display:wght@400;500;600&family=Quicksand:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            ECHO<span>.</span>
+        </div>
+
+
+        <div class="profile">
+
+            <div
+                class="profile-image"
+                id="profileInitial"
+            >
+                ?
+            </div>
+
+            <div class="profile-info">
+
+                <h4 id="userName">
+                    User
+                </h4>
+
+                <span>
+                    My personal space
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <p class="nav-title">
+                MAIN
+            </p>
+
+
+            <a href="home.html" class="nav-item">
+                <span>⌂</span>
+                Home
+            </a>
+
+
+            <a
+                href="journal.html"
+                class="nav-item active"
+            >
+                <span>📔</span>
+                Journal
+            </a>
+
+
+            <a href="memories.html" class="nav-item">
+                <span>📸</span>
+                Memories
+            </a>
+
+
+            <a href="./memories.html" class="nav-item">
+                <span>🎙</span>
+                Voice
+            </a>
+
+
+            <a href="./memories.html" class="nav-item">
+                <span>🎥</span>
+                Videos
+            </a>
+
+
+            <p class="nav-title second-title">
+                ORGANIZE
+            </p>
+
+
+            <a href="./planner.html" class="nav-item">
+                <span>✓</span>
+                Planner
+            </a>
+
+
+            <a href="./places.html" class="nav-item">
+                <span>📍</span>
+                Places
+            </a>
+
+
+            <a href="./books.html" class="nav-item">
+                <span>📚</span>
+                Books
+            </a>
+
+
+            <a href="./map.html" class="nav-item">
+                <span>🗺</span>
+                Map
+            </a>
+
+
+            <div class="ai-menu">
+
+                <div class="ai-symbol">
+                    ✦
+                </div>
+
+                <div>
+
+                    <strong>
+                        AI Friend
+                    </strong>
+
+                    <small>
+                        Talk to ECHO
+                    </small>
+
+                </div>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </div>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="bottom-link">
+                ⚙ <span>Settings</span>
+            </a>
+
+            <a href="#" class="bottom-link">
+                ? <span>Help</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="mobile-logo">
+                ECHO<span>.</span>
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button class="icon-button">
+                    🔔
+                </button>
+
+                <button
+                    class="user-button"
+                    id="topUserInitial"
+                >
+                    ?
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= JOURNAL ================= -->
+
+        <div class="journal-page">
+
+
+            <!-- HEADER -->
+
+            <section class="journal-header">
+
+                <div>
+
+                    <p class="section-label">
+                        YOUR PERSONAL SPACE
+                    </p>
+
+                    <h1>
+                        My Journal
+                    </h1>
+
+                    <p>
+                        Your thoughts, feelings,
+                        memories and little moments.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="new-journal-btn"
+                    onclick="openJournalEditor()"
+                >
+                    <span>+</span>
+                    New Journal
+                </button>
+
+            </section>
+
+
+
+            <!-- SEARCH + FILTER -->
+
+            <section class="journal-tools">
+
+                <div class="search-box">
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search your journals..."
+                    >
+
+                </div>
+
+
+                <select id="moodFilter">
+
+                    <option value="all">
+                        All moods
+                    </option>
+
+                    <option value="happy">
+                        😊 Happy
+                    </option>
+
+                    <option value="calm">
+                        😌 Calm
+                    </option>
+
+                    <option value="neutral">
+                        😐 Neutral
+                    </option>
+
+                    <option value="sad">
+                        😔 Sad
+                    </option>
+
+                    <option value="angry">
+                        😡 Angry
+                    </option>
+
+                </select>
+
+            </section>
+
+
+
+            <!-- PINNED -->
+
+            <section
+                class="pinned-section"
+                id="pinnedSection"
+            >
+
+                <div class="section-heading">
+
+                    <span>
+                        📌
+                    </span>
+
+                    <h2>
+                        Pinned Memories
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="journal-grid"
+                    id="pinnedJournals"
+                >
+                </div>
+
+            </section>
+
+
+
+            <!-- ALL JOURNALS -->
+
+            <section class="all-journals">
+
+                <div class="section-heading">
+
+                    <h2>
+                        All Entries
+                    </h2>
+
+                    <span id="journalCount">
+                        0 entries
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="journal-grid"
+                    id="journalList"
+                >
+                </div>
+
+
+                <!-- EMPTY STATE -->
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                >
+
+                    <div class="empty-icon">
+                        📔
+                    </div>
+
+                    <h3>
+                        Your story starts here.
+                    </h3>
+
+                    <p>
+                        Write down your first thought,
+                        memory or moment.
+                    </p>
+
+                    <button
+                        onclick="openJournalEditor()"
+                    >
+                        Write your first journal
+                    </button>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<!-- ================= JOURNAL EDITOR ================= -->
+
+<div
+    class="modal"
+    id="journalModal"
+>
+
+    <div class="journal-editor">
+
+
+        <!-- EDITOR HEADER -->
+
+        <div class="editor-header">
+
+            <div>
+
+                <p>
+                    CAPTURE A MOMENT
+                </p>
+
+                <h2 id="editorTitle">
+                    New Journal
+                </h2>
+
+            </div>
+
+
+            <button
+                class="close-button"
+                onclick="closeJournalEditor()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+
+        <!-- TITLE -->
+
+        <div class="editor-input">
+
+            <label>
+                Title
+            </label>
+
+            <input
+                type="text"
+                id="journalTitle"
+                placeholder="Give this memory a name..."
+            >
+
+        </div>
+
+
+
+        <!-- MOOD -->
+
+        <div class="editor-input">
+
+            <label>
+                How are you feeling?
+            </label>
+
+
+            <div class="mood-options">
+
+                <button
+                    type="button"
+                    class="mood-btn"
+                    data-mood="happy"
+                    onclick="selectMood('happy')"
+                >
+                    😊
+                </button>
+
+
+                <button
+                    type="button"
+                    class="mood-btn"
+                    data-mood="calm"
+                    onclick="selectMood('calm')"
+                >
+                    😌
+                </button>
+
+
+                <button
+                    type="button"
+                    class="mood-btn"
+                    data-mood="neutral"
+                    onclick="selectMood('neutral')"
+                >
+                    😐
+                </button>
+
+
+                <button
+                    type="button"
+                    class="mood-btn"
+                    data-mood="sad"
+                    onclick="selectMood('sad')"
+                >
+                    😔
+                </button>
+
+
+                <button
+                    type="button"
+                    class="mood-btn"
+                    data-mood="angry"
+                    onclick="selectMood('angry')"
+                >
+                    😡
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FONT -->
+
+        <div class="editor-input">
+
+            <label>
+                Font style
+            </label>
+
+
+            <div class="font-options">
+
+                <button
+                    type="button"
+                    onclick="selectFont('dm')"
+                    class="font-option active"
+                >
+                    Clean
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="selectFont('playfair')"
+                    class="font-option playfair"
+                >
+                    Elegant
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="selectFont('caveat')"
+                    class="font-option caveat"
+                >
+                    Handwritten
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="selectFont('baskerville')"
+                    class="font-option baskerville"
+                >
+                    Classic
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="selectFont('mono')"
+                    class="font-option mono"
+                >
+                    Typewriter
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TEXT COLOR -->
+
+        <div class="editor-input">
+
+            <label>
+                Text color
+            </label>
+
+
+            <div class="color-options">
+
+                <button
+                    class="color-btn color-dark active"
+                    onclick="selectTextColor('#293129', this)"
+                ></button>
+
+                <button
+                    class="color-btn color-brown"
+                    onclick="selectTextColor('#765548', this)"
+                ></button>
+
+                <button
+                    class="color-btn color-green"
+                    onclick="selectTextColor('#526b53', this)"
+                ></button>
+
+                <button
+                    class="color-btn color-blue"
+                    onclick="selectTextColor('#536779', this)"
+                ></button>
+
+                <button
+                    class="color-btn color-purple"
+                    onclick="selectTextColor('#665774', this)"
+                ></button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- BACKGROUND -->
+
+        <div class="editor-input">
+
+            <label>
+                Background
+            </label>
+
+
+            <div class="background-options">
+
+                <button
+                    class="background-option bg-paper active"
+                    onclick="selectBackground('paper', this)"
+                >
+                    Paper
+                </button>
+
+
+                <button
+                    class="background-option bg-cream"
+                    onclick="selectBackground('cream', this)"
+                >
+                    Cream
+                </button>
+
+
+                <button
+                    class="background-option bg-green"
+                    onclick="selectBackground('green', this)"
+                >
+                    Sage
+                </button>
+
+
+                <button
+                    class="background-option bg-blue"
+                    onclick="selectBackground('blue', this)"
+                >
+                    Mist
+                </button>
+
+
+                <button
+                    class="background-option bg-dark"
+                    onclick="selectBackground('dark', this)"
+                >
+                    Night
+                </button>
+
+
+                <button
+                    class="background-option bg-lavender"
+                    onclick="selectBackground('lavender', this)"
+                >
+                    Lavender
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- JOURNAL CONTENT -->
+
+        <div class="editor-input">
+
+            <label>
+                Your thoughts
+            </label>
+
+
+            <textarea
+                id="journalContent"
+                placeholder="Start writing..."
+            ></textarea>
+
+        </div>
+
+
+
+        <!-- PIN -->
+
+        <div class="pin-option">
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    id="pinJournal"
+                >
+
+                <span>
+                    📌 Pin this journal to the top
+                </span>
+
+            </label>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <div class="editor-footer">
+
+            <button
+                class="cancel-btn"
+                onclick="closeJournalEditor()"
+            >
+                Cancel
+            </button>
+
+
+            <button
+                class="save-journal-btn"
+                onclick="saveJournal()"
+            >
+                Save Journal
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script src="./journal.js"></script>
+
+</body>
+
+</html>
