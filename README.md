@@ -178,7 +178,6 @@ Ctrl + C
 MySQL can be stopped separately when it is no longer required.
 
 12. Quick Start
-
 For future runs:
 
 1. Start MySQL
